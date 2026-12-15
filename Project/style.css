@@ -1,0 +1,251 @@
+#book{min-height:100dvh;padding-left:max(4vw,env(safe-area-inset-left));padding-right:max(4vw,env(safe-area-inset-right));padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}
+body{-webkit-text-size-adjust:100%;overscroll-behavior:none}
+#screen{border:1px solid currentColor;padding:9px 13px;border-radius:22px;font-size:10px}
+button{min-height:42px}
+button[hidden]{display:none}
+@media(orientation:portrait){
+ header,footer{gap:9px}
+ header i{font-size:19px}
+ #sound,#screen{font-size:9px;padding:8px;letter-spacing:1px}
+ #place{letter-spacing:.7px}
+ main{width:100%;padding-block:2vh;gap:3.5vh}
+ h1,.finish h1{font-size:clamp(29px,4.7svh,51px);margin:7px 0 12px}
+ p{font-size:clamp(16px,2.18svh,23px);line-height:1.35}
+ .finish p{font-size:clamp(15px,2svh,21px)}
+}
+@media(max-width:365px){#place{visibility:hidden;font-size:0}}
+@media(orientation:landscape) and (max-height:850px), (min-aspect-ratio:3/2){
+ #book{min-height:100dvh;padding-left:max(4.5vw,env(safe-area-inset-left));padding-right:max(4.5vw,env(safe-area-inset-right))}
+ header,footer{min-height:11dvh;gap:2vw}
+ main,#book.flip main,#book.cover main{display:grid;grid-template-columns:1.25fr 1fr;width:100%;padding:1dvh 0;gap:3vw;align-items:center}
+ #book.flip main,#book.cover main{grid-template-columns:1fr 1.25fr}
+ #book.flip article,.cover article{grid-column:1;grid-row:1}
+ #book.flip .stage,.cover .stage{grid-column:2;grid-row:1}
+ .stage{width:100%;max-width:107dvh;justify-self:center;align-self:center;border-width:clamp(3px,.7vh,9px)}
+ .stage:before{height:4dvh;top:-2dvh}
+ article{width:100%;font-size:min(2.07vw,4.1dvh)}
+ article h1,.finish h1,.cover h1{font-size:2.08em;margin:.23em 0 .36em;line-height:1}
+ article p,.cover p{font-size:1em;line-height:1.28}
+ .cover h1{font-size:2.85em}
+ .cover .start{margin-top:4dvh}
+ #book.cover footer{display:none}
+ #book.cover main{margin:auto;padding-bottom:7dvh}
+ small,button,#place,.count,#sound,#screen{font-size:clamp(9px,1.55dvh,16px);letter-spacing:1.3px}
+ header i{font-size:clamp(16px,3.8dvh,31px)}
+ #screen,#sound,#back,#next,.start{min-height:32px;padding:1.45dvh 1.9vw}
+ #book header,#book footer{min-height:12dvh}
+ .stage svg .shadow{filter:drop-shadow(2px 3px 2px #1f0e173e)}
+}
+@media(max-height:460px) and (orientation:landscape){
+ .stage svg .shadow{filter:none}
+ .stage svg .personShadow{filter:drop-shadow(3px 4px 3px #1f0e174a)}
+ header,footer{padding:3px 0}
+ .stage{transform:none}
+ #book.flip .stage,.cover .stage{rotate:1deg}
+}
+.languages{display:flex;gap:.32em;flex-wrap:wrap;margin-top:1em}
+.languages button{color:var(--ink);border:1px solid #172e3688;padding:.5em .9em;letter-spacing:.03em;text-transform:none;font-size:clamp(13px,.72em,21px);border-radius:3px}
+.languages button[aria-pressed=true]{color:var(--paper);background:var(--ink)}
+button:focus-visible{outline:3px solid #da8739;outline-offset:3px}
+#book.cover .start{margin-top:.85em}
+h1,p{overflow-wrap:anywhere;hyphens:auto}
+@media(orientation:portrait){
+.languages{justify-content:center}
+#book.cover main{gap:1.75vh}
+#book.cover h1{font-size:clamp(34px,5.6svh,62px);margin:.14em 0}
+#book.cover .stage{max-width:min(100%,48svh)}
+}
+@media(max-width:450px){
+#place{display:none}
+header i{margin-right:auto}
+#screen,#sound{font-size:9px;letter-spacing:.4px}
+#back,#next,.count{letter-spacing:.5px}
+}
+@media(orientation:landscape) and (max-height:550px){
+#book.cover main{padding-block:1dvh}
+#book.cover h1{font-size:2.2em;margin:.12em 0}
+.languages{margin-top:.55em}
+.languages button{padding:.32em .65em;min-height:32px;font-size:12px}
+#book.cover .start{margin-top:.55em}
+}
+@media(orientation:portrait) and (max-height:640px){
+ #book:not(.cover) main{padding-block:1vh;gap:2vh}
+ #book:not(.cover) .stage{max-width:43svh}
+ #book:not(.cover) p{line-height:1.26}
+}
+#book{background:radial-gradient(ellipse at 42% 25%,#fff5cf,#dcc397)}
+#book.dark,#book.cover,#book.finish{color:#fff1cf;background:radial-gradient(ellipse at 58% 20%,#39314c,#151428 86%)}
+.dark small,.cover small,.finish small,.cover h1 em,.dark #next:disabled,.finish #next:disabled{color:#ffc775}
+header{border-bottom-color:#b5916255}
+#sound,.languages button{color:inherit;border-color:currentColor}
+.languages button[aria-pressed=true],#next,.start{background:#ffcb77;color:#2e1a2c;box-shadow:2px 3px #8f4d36}
+#book:not(.cover):not(.dark):not(.finish) #next{background:#77263b;color:var(--paper)}
+#bar{background:#d17940}
+#progress{background:#96846966}
+.stage{border:6px double #dfa960;background:#171429;box-shadow:0 12px 30px #130a1b55}
+.stage:before{display:none}
+.stage:after{background:url(fibre.png);background-size:380px;mix-blend-mode:soft-light;opacity:.5}
+#place{letter-spacing:3px}
+.orbit{animation:rotate 65s linear infinite}
+@keyframes rotate{to{transform:rotate(360deg)}}
+.swing,.flame{animation:sway 1.65s ease-in-out infinite alternate}
+.flame{animation-duration:.42s}
+.unfold{animation:unfold 1.5s var(--ease) both}
+@keyframes unfold{from{transform:scaleY(.01) translateY(28px)}}
+.pop,.thought{animation:seal .55s .52s var(--ease) both}
+@keyframes seal{from{opacity:0;transform:scale(2.4) rotate(-23deg)}}
+.toll{animation:toll 1.8s ease-in-out infinite alternate}
+@keyframes toll{from{transform:rotate(15deg)}to{transform:rotate(-15deg)}}
+.clapper{transform-origin:0 155px;animation:toll 1.8s .3s ease-in-out infinite alternate-reverse}
+.wave{animation:wave 3.6s infinite}
+.late{animation-delay:-1.8s}
+@keyframes wave{from{transform:scale(.6)}to{transform:scale(2.4);opacity:0}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+.cover h1{color:#ffdc91}
+select{display:block;width:100%;margin-top:.65em;padding:.6em;border:1px solid #dcb67c;color:var(--paper);background:#29223c;font:inherit;font-size:.85em}
+#book.finish #next{color:#271c30}
+#book.dark #next{color:#271c30}
+@media(max-width:600px){#place{display:none}header i{margin-right:auto}}
+.incline{animation:incline 3.8s ease-in-out infinite alternate}
+@keyframes incline{from{transform:rotate(-2deg)}to{transform:rotate(3deg)}}
+.rock,.haunt{animation:rock 3.4s ease-in-out infinite alternate}
+@keyframes rock{to{transform:translate(25px,9px) rotate(4deg)}}
+.gulls{animation:gulls 16s linear infinite}
+@keyframes gulls{from{transform:translate(-280px,30px)}to{transform:translate(630px,-64px)}}
+.reverseRune{animation:rotate 16s linear infinite reverse}
+.pin{animation:pin 3s ease-in-out both}
+@keyframes pin{0%{transform:rotate(22deg)}25%{transform:rotate(-17deg)}44%{transform:rotate(15deg)}65%{transform:rotate(-22deg)}80%,100%{transform:rotate(-80deg)}}
+.stamp{animation:seal .5s .55s both}
+.dealLeft,.dealRight{animation:deal 1.65s both}
+.dealRight{animation-name:dealRight}
+@keyframes deal{from{transform:translateX(267px)}50%{transform:translateX(525px) rotate(9deg)}}
+@keyframes dealRight{from{transform:translateX(-267px)}50%{transform:translateX(-525px) rotate(-12deg)}}
+.findKing{animation:king 2.2s both}
+@keyframes king{0%,62%{transform:scaleX(0)}85%{transform:scale(1.09)}}
+.pingCoin{animation:unfold .7s 1.8s both}
+.exitElf{animation:exitElf 1.4s 2s both}
+@keyframes exitElf{to{transform:translateX(300px)}}
+.jaw{animation:chomp 2.4s ease infinite}
+@keyframes chomp{20%,48%,68%{transform:rotate(44deg)}53%{transform:rotate(16deg)}}
+.point{animation:point 1.2s ease infinite alternate}
+@keyframes point{to{transform:translate(-8px,11px) rotate(-6deg)}}
+.scatter,.flake{animation:scatter 3s ease-in-out infinite alternate}
+@keyframes scatter{to{transform:translate(-25px,78px) rotate(77deg)}}
+.eclipse{animation:appear 1.25s both}
+.rush{animation:rush 1.5s var(--ease) both}
+@keyframes rush{from{transform:translate(700px,-521px) scale(.3)}}
+.updraft{animation:hoist 3s var(--ease) both}
+@keyframes hoist{0%{transform:translateY(-76px)}55%{transform:translateY(-262px) rotate(20deg)}90%,100%{transform:translateY(-247px) rotate(-12deg)}}
+.fallSafe{animation:featherfall 4s both}
+@keyframes featherfall{0%{transform:translateY(-430px) rotate(-40deg)}14%{transform:translateY(-182px) rotate(10deg)}46%{transform:translate(32px,-125px) rotate(-10deg)}76%{transform:translate(-21px,-52px) rotate(6deg)}100%{transform:none}}
+.hauntLight,.vanish{animation:ghost 4.7s ease infinite}
+@keyframes ghost{0%,23%,91%,100%{opacity:0}55%,72%{opacity:1}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}.exitElf{opacity:.42}}
+@media(prefers-reduced-motion:reduce){
+ .updraft{transform:translateY(-231px) rotate(-8deg)}
+ .jaw{transform:rotate(42deg)}
+ .pin{transform:rotate(-78deg)}
+}
+.sprout{animation:sprout .68s var(--ease) both}
+@keyframes sprout{0%{transform:translateY(4px) scale(0)}65%{transform:scale(1.1,1.18)}}
+.floating{animation:drift 8.6s ease-in-out infinite alternate}
+@keyframes drift{from{transform:translate(24px,-110px) rotate(-35deg)}to{transform:translate(-66px,144px) rotate(65deg)}}
+.revealMask,.loom{animation:watch 4s ease-out both}
+@keyframes watch{from{transform:scale(.82);opacity:.2}}
+.caress{transform-origin:741px 460px;animation:caress 5s ease-in-out both}
+@keyframes caress{0%,12%{transform:rotate(-63deg)}45%,53%{transform:rotate(3deg)}81%,100%{transform:rotate(-4deg)}}
+.stride{animation:stride 1.15s var(--ease) both}
+@keyframes stride{from{transform:translateX(-208px)}}
+.flashCut{animation:cut .58s .79s both}
+@keyframes cut{0%,100%{opacity:0;transform:scale(.4)}38%{opacity:1;transform:scale(1.6) rotate(10deg)}}
+.yieldGuard{animation:yield .6s 1.11s var(--ease) both}
+.g1{animation-delay:1.45s}.g2{animation-delay:1.79s}
+@keyframes yield{to{transform:translate(21px,85px) rotate(22deg)}}
+.echo{animation:remember 3.8s ease-in-out both}
+@keyframes remember{0%,31%{opacity:1}to{opacity:0}}
+.divide{animation:splitFrame 1.3s 1.82s both}
+@keyframes splitFrame{from{transform:translateY(-680px)}}
+.bow{animation:bow 4.7s ease both}
+@keyframes bow{to{transform:rotate(17deg) translateY(28px)}}
+.firstLight{animation:nightEnds 4s both}
+@keyframes nightEnds{to{opacity:0}}
+@media(prefers-reduced-motion:reduce){.echo,.flashCut,.firstLight{display:none}.yieldGuard{transform:translate(21px,85px) rotate(22deg)}}
+.trail{stroke-dasharray:1470;animation:travel 3s ease both}
+@keyframes travel{from{stroke-dashoffset:1470}}
+.slipIn{animation:slip 1.65s var(--ease) both}
+@keyframes slip{from{transform:translate(155px,249px) rotate(23deg)}}
+.shutter{animation:shutters 1.5s .23s var(--ease) both}
+@keyframes shutters{to{transform:translateX(300px)}}
+.peep{animation:peek 1.2s 1s var(--ease) both}
+@keyframes peek{from{transform:translateY(331px)}}
+.wraith{animation:spectral 3.6s ease infinite}
+@keyframes spectral{0%{opacity:0;transform:translate(390px,-100px)}38%,70%{opacity:1}100%{opacity:0;transform:translate(-252px,70px)}}
+.beatWing{animation:flap .61s ease-in-out infinite alternate}
+@keyframes flap{from{transform:rotate(21deg)}to{transform:rotate(-32deg)}}
+.swoop{animation:dive 4.7s ease infinite}
+@keyframes dive{0%{transform:translate(421px,77px) scale(.21)}35%,61%{transform:none}89%,100%{transform:translate(-910px,-220px) scale(2.4)}}
+.shortWall{animation:comparePlan 2s .3s ease-in-out both}
+@keyframes comparePlan{from{transform:translateX(184px)}}
+.missingSpace{animation:spaceFound 2s .3s ease-in-out both;transform-origin:313px 0}
+@keyframes spaceFound{from{transform:scaleX(0)}}
+.lateQuestion{animation:seal .55s 2.15s both}
+.push{animation:lean 1.4s var(--ease) both;transform-origin:527px 300px}
+@keyframes lean{from{transform:rotate(-13deg)}}
+.tremble{animation:pressure .18s .6s infinite alternate}
+@keyframes pressure{to{transform:translateX(4px)}}
+.giveWay,.followPanel{animation:yieldDoor 3.7s ease both}
+@keyframes yieldDoor{35%{transform:translateX(9px)}44%{transform:translateX(5px)}53%{transform:translateX(23px)}69%,100%{transform:translateX(235px)}}
+.splinter{animation:splinters 1.25s 1.57s both}
+@keyframes splinters{0%{opacity:0}25%{opacity:1}100%{opacity:0;transform:translate(-156px,162px) rotate(178deg)}}
+.mote{animation:dust 4s infinite alternate}
+@keyframes dust{to{transform:translate(37px,-55px);opacity:.2}}
+@media(prefers-reduced-motion:reduce){.shutter{transform:translateX(300px)}.giveWay,.followPanel{transform:translateX(235px)}.splinter{display:none}}
+.hovering{animation:wispHover 1.65s ease-in-out infinite alternate}
+@keyframes wispHover{from{transform:translateY(-13px)}to{transform:translateY(12px) rotate(7deg)}}
+@font-face{font-family:Almendra;src:url(almendra-latin-400-normal.woff2)}
+@font-face{font-family:Alegreya;src:url(alegreya-latin-400-normal.woff2)}
+#book h1{font-family:Almendra,Georgia,serif;font-weight:400;font-style:normal;letter-spacing:-.025em;text-wrap:balance}
+article p{font-family:Alegreya,Georgia,serif;text-wrap:pretty}
+#book .stage:before{display:none}
+#book .stage{border:3px solid #502739;outline:1px solid #ce9c55;box-shadow:0 0 0 5px #402333,0 0 0 7px #c0995a,0 14px 25px #21131a55}
+#book .stage:after{border:1px solid #f6c880a3;inset:5px}
+#book .stage svg{display:block}
+#book header,#book footer{border-color:#b489507a}
+#book button,#book select{border-radius:4px}
+#book #next,#book .start{border:1px solid #cd9554;outline:1px solid #592633;outline-offset:1px}
+#book small{letter-spacing:.13em}
+#book p{white-space:normal}
+#book p span{display:block;margin-top:.56em}
+#book:not(.cover) p span:first-child{margin-top:0}
+#book:not(.cover) p span:first-child:first-letter{float:left;font:2.45em/.86 Almendra,serif;color:#892f23;margin:.075em .105em 0 0}
+#book:is(.dark,.finish) p span:first-child:first-letter{color:#f5bc63}
+@media(orientation:portrait){
+ #book:not(.cover) main{gap:3vh;padding:2.5vh 0}
+ #book:not(.cover) article p{font-size:clamp(17px,2.25dvh,23px);line-height:1.28}
+ #book:not(.cover) .stage{max-width:min(96%,52dvh)}
+}
+@media(orientation:landscape){
+ #book:not(.cover) main{display:grid;grid-template-columns:1.1fr 1fr;width:100%;gap:3.6vw}
+ #book.flip main{grid-template-columns:1fr 1.1fr}
+ #book:not(.cover) article{width:100%;font-size:min(1.86vw,3.54dvh)}
+ #book:not(.cover) article p{font-size:1em;line-height:1.25}
+ #book:not(.cover) article h1{font-size:1.92em;margin:.23em 0 .36em}
+ #book:not(.cover) .stage{max-width:100dvh;justify-self:center}
+}
+.focusRoom{animation:lightRoom 3s ease both}
+@keyframes lightRoom{from{opacity:.13;transform:translate(47px,24px) scale(.91)}to{opacity:1}}
+.crossQuay{animation:quay 8s ease-in-out both}
+@keyframes quay{from{transform:translateX(-104px)}to{transform:translateX(125px)}}
+.stride{animation:stride .56s ease-in-out 14}
+@keyframes stride{50%{transform:translateY(-5px) rotate(1deg)}}
+@media(orientation:portrait) and (max-height:700px){
+ #book:not(.cover) main{gap:2.2vh;padding:1.55vh 0}
+ #book:not(.cover) .stage{max-width:min(94%,45dvh)}
+ #book:not(.cover) article p{font-size:clamp(16px,2.45dvh,17px)}
+}
+.cutaway{animation:unmask .85s both}
+@keyframes unmask{to{opacity:0}}
+@media(prefers-reduced-motion:reduce){.cutaway{display:none}}
+@media(orientation:portrait) and (max-height:600px){
+ #book:not(.cover) .stage{max-width:33dvh}
+}

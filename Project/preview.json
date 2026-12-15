@@ -1,0 +1,13 @@
+{
+ "en":["The Bell Below","A fictional preview · Six pages"],
+ "de":["Die Glocke im Grund","Fiktive Vorschau · Sechs Seiten"],
+ "fi":["Kello syvyyksissä","Kuvitteellinen esimerkki · Kuusi sivua"],
+ "pages":[
+ ["castle",["The job","Every midnight, the bell wakes the whole town. The mayor offered us fifty gold to make it stop."],["Der Auftrag","Jede Nacht um zwölf weckt die Glocke die ganze Stadt. Der Bürgermeister bot uns fünfzig Goldstücke, wenn wir für Ruhe sorgen."],["Tehtävä","Kello herättää koko kaupungin joka yö keskiyöllä. Pormestari tarjosi meille viisikymmentä kultarahaa, jos saisimme sen vaikenemaan."]],
+ ["contract",["In writing","We got the offer in writing. Then our bard asked why nobody had tried cutting the rope."],["Schwarz auf Weiß","Wir ließen uns das Angebot schriftlich geben. Dann fragte unser Barde, warum noch niemand das Seil durchgeschnitten hatte."],["Mustaa valkoisella","Pyysimme tarjouksen kirjallisena. Sitten bardimme kysyi, miksei kukaan ollut katkaissut köyttä."]],
+ ["belfry",["The short answer","No rope. No bell. Just a very long climb back down."],["Die kurze Antwort","Kein Seil. Keine Glocke. Nur sehr viele Stufen zurück nach unten."],["Lyhyt vastaus","Ei köyttä. Ei kelloa. Vain pitkä matka portaita takaisin alas."]],
+ ["roll:1",["Stealth","We decided to slip quietly into the cellar. The first step was a loose floorboard."],["Heimlichkeit","Wir wollten uns leise in den Keller schleichen. Gleich die erste Diele war lose."],["Hiiviskely","Päätimme hiipiä hiljaa kellariin. Ensimmäinen lattialauta oli irti."]],
+ ["dungeon",["Three knocks","Something knocked three times under the floor. Our bard knocked back. Nobody had agreed to this."],["Dreimal klopfen","Unter dem Boden klopfte es dreimal. Unser Barde klopfte zurück. Das war mit niemandem abgesprochen."],["Kolme koputusta","Jokin koputti lattian alta kolmesti. Bardimme koputti takaisin. Tästä ei ollut sovittu."]],
+ ["bell",["Midnight","The bell rang beneath our feet. Then a voice from below offered us a hundred gold to keep it ringing."],["Mitternacht","Unter unseren Füßen läutete die Glocke. Dann bot uns eine Stimme aus der Tiefe hundert Goldstücke, wenn wir sie weiterläuten ließen."],["Keskiyö","Kello kumahti jalkojemme alla. Sitten ääni syvyyksistä tarjosi meille sata kultarahaa, jos antaisimme sen soida."]]
+ ]
+}
