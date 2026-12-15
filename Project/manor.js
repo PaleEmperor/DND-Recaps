@@ -145,6 +145,20 @@ function gap(){
  return anim('focusRoom',view)+at(-85,0,panel())+at(771,-18,mechanism(),1.1,4)
  +many(10,i=>at(i*153%910,579-i%3*17,p(i%2?wood:iron,'M-43 5L-10 -12L37 5Z'),.6+i%3*.25,i%2?9:-6))
 }
-return {ratchet,pursuit,road,tavern,lodgingManor:lodging,infiltration,job,gate,windowWay,corridor,swoop,chamber,search,plan,pressWall:()=>brace(false),breakWall:()=>brace(true),gap}
+function coffer(){
+ const front=rect('#371e28',-353,-124,706,248,8)+rect(brass,-344,-116,688,232,6)
+  +atelier.cuts('#854632','M-338 -110H338V110H-338Z')+pair(oval(brass,222,0,38,19)+oval(wood,222,0,25,11))+jewel(0,0,1.3)
+ return wall()+at(500,145,bureau(),1.77)+rect('#1c101e',148,189,704,250)
+  +oval('url(#haze)',500,297,355,263)+at(500,306,shade(box()),1.08)
+  +at(500,310,anim('revealDrawer',shade(front)))+at(500,307,anim('sealLight',gleam()),.53)
+}
+function departure(){
+ const group=actor('uther',108,321,.96)+ratchet(246,354,1.05)+actor('varkesh',435,326,1.38)
+  +actor('corvina',764,359,1.01)+actor('omuru',559,414,.93)
+ return wall()+at(101,285,bureau(),.56)+rect('#101322',795,0,205,600)
+  +p('url(#coldRay)','M812 0H990L768 600H478Z')+at(966,0,mechanism(),.95)
+  +anim('returnParty',group)+counter(551)+many(9,i=>at(48+i*117,572-i%3*13,p(i%2?wood:iron,'M-40 7L-10 -12L36 5Z'),.8,i*17))
+}
+return {coffer,departure,ratchet,pursuit,road,tavern,lodgingManor:lodging,infiltration,job,gate,windowWay,corridor,swoop,chamber,search,plan,pressWall:()=>brace(false),breakWall:()=>brace(true),gap}
 })()
 Object.assign(sets,manor)

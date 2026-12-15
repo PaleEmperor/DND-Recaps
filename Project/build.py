@@ -49,7 +49,7 @@ def build():
                     candidates=[p for p in (src/'Portraits').iterdir() if p.stem.casefold()==name.casefold() and p.suffix.lower() in ('.png','.jpg','.jpeg','.webp') and not p.is_symlink()]
                     if len(candidates)!=1: raise ValueError(f'Expected one approved portrait of {name} in Project/Portraits')
                     portraits[name]=data(candidates[0])
-                elif not re.fullmatch(r'vespers|quay|road|tavern|lodgingManor|infiltration|job|gate|windowWay|corridor|swoop|chamber|search|plan|pressWall|breakWall|gap|drinks|lodging|threshold|memory|touch|commission|supper|trial|opposite|after|rest|prayer|daybreak|fair|cloth|ask|puzzle|arms|excuse|cards|contest|advice|victory|raid|hoist|rescue|visitor|mansion|castle|contract|belfry|dungeon|bell|codex|varkesh|roll:(?:[1-9]|1\d|20)',art):
+                elif not re.fullmatch(r'vespers|quay|road|tavern|lodgingManor|infiltration|job|gate|windowWay|corridor|swoop|chamber|search|plan|pressWall|breakWall|gap|coffer|departure|drinks|lodging|threshold|memory|touch|commission|supper|trial|opposite|after|rest|prayer|daybreak|fair|cloth|ask|puzzle|arms|excuse|cards|contest|advice|victory|raid|hoist|rescue|visitor|mansion|castle|contract|belfry|dungeon|bell|codex|varkesh|roll:(?:[1-9]|1\d|20)',art):
                     raise ValueError('Unknown scene '+art)
     payload=json.dumps(dict(chapters=chapters,portraits=portraits),ensure_ascii=False).replace('<','\\u003c')
     scripts='\n'.join((src/f).read_text() for f in ['art.js','nicodranas.js','temple.js','manor.js','journey.js','atelier.js','soundtrack.js','player.js'])

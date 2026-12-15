@@ -299,3 +299,9 @@ body:after{opacity:.17}
 
 .smokeTrail{animation:driftingSmoke 4s ease infinite}
 @keyframes driftingSmoke{0%{opacity:0;transform:scaleY(.28)}34%{opacity:.68}100%{transform:translate(18px,-49px) rotate(8deg);opacity:0}}
+.revealDrawer{transform:translateY(251px);animation:openDrawer 2.4s .35s var(--ease) both}
+@keyframes openDrawer{from{transform:translateY(0)}}
+.sealLight{animation:catchLight 1.65s 1.55s both}
+@keyframes catchLight{0%,100%{opacity:0}40%{opacity:.95;transform:rotate(70deg) scale(1.7)}}
+.returnParty{animation:leaveRoom 5s ease-in-out both}
+@keyframes leaveRoom{from{transform:translateX(-35px)}to{transform:translateX(64px)}}

@@ -14,7 +14,8 @@ const moods=[
  [[.26,0,.23,.09],'corridor swoop chamber'],
  [[.23,0,.035,.10],'search plan pressWall'],
  [[.12,0,.01,.055],'breakWall'],
- [[.25,0,0,.20],'gap']
+ [[.25,0,0,.20],'gap coffer'],
+ [[.22,.04,0,.11],'departure']
 ]
 const mix=new Map(moods.flatMap(([weights,names])=>names.split(' ').map(key=>[key,weights])))
 const cache=new Map(),effects=new Set()

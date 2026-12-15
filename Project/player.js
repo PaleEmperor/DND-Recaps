@@ -49,7 +49,7 @@ function show(){
  fullButton.textContent=document.fullscreenElement?ui().exit:ui().full
  $('#place').textContent='Nicodranas  ·  '+words[10]
  $('#back').textContent='← '+words[1]
- const dark=['raid','hoist','rescue','visitor','mansion','drinks','lodging','vespers','threshold','memory','touch','commission','supper','trial','opposite','after','rest','prayer','corridor','swoop','chamber','search','plan','pressWall','breakWall','gap'].includes(kind)
+ const dark=['raid','hoist','rescue','visitor','mansion','drinks','lodging','vespers','threshold','memory','touch','commission','supper','trial','opposite','after','rest','prayer','corridor','swoop','chamber','search','plan','pressWall','breakWall','gap','coffer','departure'].includes(kind)
  $('#book').className=!index?'cover':index===pages.length?'finish':dark?'dark':''
  $('#book').dataset.scene=kind
  $('main').innerHTML='<div class="stage"><svg viewBox="0 0 1000 600" role="img">'+illuminated(kind,param)+'</svg></div><article><small></small><h1></h1><p></p></article>'
