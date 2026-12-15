@@ -47,10 +47,12 @@ function show(){
  document.title=title+' · '+words[10]
  mute()
  fullButton.textContent=document.fullscreenElement?ui().exit:ui().full
- $('#place').textContent='D&D  ·  '+words[10]
+ $('#place').textContent='Nicodranas  ·  '+words[10]
  $('#back').textContent='← '+words[1]
- $('#book').className=index?((index%2?'':'flip ')+(index===pages.length?'finish':(['memory','commission','opposite','after','prayer','raid','hoist','rescue','cards','puzzle','victory'].includes(kind)||(!pages.some(row=>row[0]==='fair')&&index%3===0))?'dark':'')):'cover'
- $('main').innerHTML='<div class="stage"><svg viewBox="0 0 1000 600" role="img">'+sets[kind](param)+'</svg></div><article><small></small><h1></h1><p></p></article>'
+ const dark=['raid','hoist','rescue','visitor','mansion','drinks','lodging','vespers','threshold','memory','touch','commission','supper','trial','opposite','after','rest','prayer','corridor','swoop','chamber','search','plan','pressWall','breakWall','gap'].includes(kind)
+ $('#book').className=!index?'cover':index===pages.length?'finish':dark?'dark':''
+ $('#book').dataset.scene=kind
+ $('main').innerHTML='<div class="stage"><svg viewBox="0 0 1000 600" role="img">'+illuminated(kind,param)+'</svg></div><article><small></small><h1></h1><p></p></article>'
  $('.stage svg').setAttribute('aria-label',heading)
  $('small').textContent=index?('✦  '+title):words[9]+' '+String(chapter+1).padStart(2,'0')
  $('h1').textContent=heading
@@ -78,7 +80,7 @@ function step(d){
  }
  play('turn')
  $('#turn').innerHTML=less?'':'<b></b>'
- if(!less)timer=setTimeout(()=>{timer=null;show()},433)
+ if(!less)timer=setTimeout(()=>{timer=null;show()},255)
  else show()
 }
 document.addEventListener('click',e=>{

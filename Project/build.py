@@ -52,10 +52,10 @@ def build():
                 elif not re.fullmatch(r'vespers|quay|road|tavern|lodgingManor|infiltration|job|gate|windowWay|corridor|swoop|chamber|search|plan|pressWall|breakWall|gap|drinks|lodging|threshold|memory|touch|commission|supper|trial|opposite|after|rest|prayer|daybreak|fair|cloth|ask|puzzle|arms|excuse|cards|contest|advice|victory|raid|hoist|rescue|visitor|mansion|castle|contract|belfry|dungeon|bell|codex|varkesh|roll:(?:[1-9]|1\d|20)',art):
                     raise ValueError('Unknown scene '+art)
     payload=json.dumps(dict(chapters=chapters,portraits=portraits),ensure_ascii=False).replace('<','\\u003c')
-    scripts='\n'.join((src/f).read_text() for f in ['art.js','nicodranas.js','temple.js','manor.js','journey.js','soundtrack.js','player.js'])
+    scripts='\n'.join((src/f).read_text() for f in ['art.js','nicodranas.js','temple.js','manor.js','journey.js','atelier.js','soundtrack.js','player.js'])
     scripts=scripts.replace('MOBILE_CODE',(src/'mobile.js').read_text())
     html=(src/'template.html').read_text().replace('MOBILE_CSS',(src/'style.css').read_text()).replace('PAPER_CODE',scripts)
-    music={p.stem:p for p in (src/'Music').glob('*.mp3')}
+    music={p.stem:p for p in (src/'Suite').glob('*.mp3')}
     music.update(turn=src/'paper.wav',chime=src/'spark.wav',bop=src/'bop.wav',bell=src/'bell.mp3',hinge=src/'hinge.mp3')
     html=html.replace('AUDIO_DATA',json.dumps({key:data(path).split(',')[1] for key,path in music.items()}))
     for font in (src/'Fonts').glob('*.woff2'):

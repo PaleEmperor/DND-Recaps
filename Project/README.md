@@ -39,6 +39,6 @@ Die Fortsetzung liegt in Sessions/002.de.md. Die Figuren aus nicodranas.js spiel
 
 ## Musik und Darstellung
 
-Die 15 Stücke in Music sind fertig vertont. soundtrack.js ordnet sie den Szenen zu. Bei breakWall macht die Musik dem Geräusch der berstenden Wand Platz. Die Wegszenen vespers und quay stehen in journey.js.
+Die vier synchronen Stimmen in Suite teilen sich 24 Takte bei 90 Schlägen pro Minute. soundtrack.js mischt sie passend zur Szene, ohne beim Blättern neu anzusetzen. Bei breakWall tritt die Musik hinter das Geräusch der berstenden Wand zurück. Die älteren Einzelstücke unter Music sind im Archiv und werden nicht eingebettet. atelier.js zeichnet Licht, Maßwerk, Hafen und die nächtliche Außenansicht. Die Wegszenen vespers und quay stehen in journey.js.
 
 Für eine neue Vertonung aus dem Projektordner `python3 orchestra.py /Pfad/zu/FluidR3_GM.sf2` ausführen. Dafür werden NumPy, SciPy, TinySoundFont und FFmpeg benötigt. Das normale Erstellen der HTML-Datei mit build.py benötigt nur Python 3. Die Schriftarten Almendra und Alegreya sowie die Hinweise zu FluidR3 sind in der Offline-Datei enthalten.

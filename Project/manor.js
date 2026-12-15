@@ -20,15 +20,19 @@ function ratchet(x,y,k=1,flip=false,angle=0){
  const jacket=rect('#815232',-127,6,104,121,18)+oval('#af7243',-104,31,34)+many(3,i=>oval(i%2?'#ac7556':'#613535',-104,31,25-6*i))
   +p('#533636','M-93 29L-29 -12L36 8L81 62L113 219L-104 208L-71 139L-135 174Z')
   +p('#845a49','M-68 20L30 110L-28 199L-105 208L-41 114Z')+p('#302732','M-113 27L-34 -8L1 32L-55 71L-138 65Z')
-  +line('#342530',21,'M-66 132L51 58')+jewel(-52,124,.75)
+  +atelier.cuts('#764635','M-89 29L-42 75L-78 147L-112 120Z')
+  +line('#c39463',2,'M-105 91L-90 41L-54 74M17 37L43 72L55 52')
+  +many(4,i=>at(-89+5*i,58+7*i,line('#d6ae81',1.8,'M-4 3L1 -3')))
+  +line('#342530',21,'M-66 132L51 58')+many(7,i=>oval(brass,-39+13*i,115-i*8.2,1.9))+jewel(-52,124,.75)
   +p(red,'M-55 -8L23 10L55 -3L34 71L-9 29L-108 6Z')+p('#701e31','M-52 -1L22 20L46 12L27 29Z')
- return at(x,y,shade(g(jacket+at(0,0,anim('incline',face),1,angle),flip?'scale(-1 1)':'')),k)
+ return at(x,y,shade(g(jacket+at(0,0,anim('incline',face+line('#fdba65',1.5,'M-83 -91L-73 -119L4 -127M60 -11L80 -11')
+ +many(4,i=>line('#51313a',2,'M'+(3+i*8)+' 16l7 10'))+at(86,-7,anim('smokeTrail',line('#c9babc8a',2,'M0 -3C20 -24 -20 -27 13 -57S-1 -88 18 -115')))),1,angle),flip?'scale(-1 1)':'')),k)
 }
 function target(){
  return shade(oval(brass,0,0,139)+oval('#3e453c',0,0,132)+tag('clipPath','id="omuruHead"',oval(pearl,0,0,128))+tag('g','clip-path="url(#omuruHead)"',actor('omuru',-21,54,1.24,false,5)))
 }
 function pursuit(){
- return rect('#15253a',0,0,1000,600)+starfield()+at(670,266,oval('#944036',0,0,220)+anim('orbit',runes()),1.16)
+ return atelier.spireHouse()+rect('#0a0e20a1',0,0,1000,600)+at(670,266,oval('#8e4236de',0,0,220)+many(48,i=>at(0,0,line('#efbe76',2,'M0 -210V-187'),1,i*7.5))+anim('orbit',runes()),1.16)
  +at(673,292,anim('unfold',target()),1.37)+line('#ffce8b',4,'M466 294H523M819 294H884M670 65V125M670 458V522')
  +ratchet(270,362,1.69)+at(711,503,anim('stamp',rect(rust,-173,-36,346,72)+label('LEBEND',0,15,42,pearl)),1,-6)
 }
@@ -42,7 +46,7 @@ function road(){
  +at(149,382,anim('rock',die(20)),.56,-8)
 }
 function tavern(){
- return desk()+rect('#30152caf',0,0,1000,600)+actor('sailor',210,295,1.42)+ratchet(767,323,1.34,true,-4)
+ return desk()+rect('#30152caf',0,0,1000,600)+many(2,i=>rect('#211928',0,126+i*201,1000,15)+many(16,j=>at(j*70,125+i*201,rect(j%2?'#306263':'#713342',-17,-57,34,57,7)+rect('#968460',-6,-78,12,25)+rect('#b98552',-13,-42,27,19),.5+j%5*.1)))+actor('sailor',210,295,1.42)+ratchet(767,323,1.34,true,-4)
  +at(455,142,anim('pop',rect(pearl,-152,-77,304,154,60)+p(pearl,'M-87 55L-124 105L-50 67Z')+at(0,9,crest(),.35)))
  +counter(477)+mug(303,501,2)+mug(672,507,-4)+votive(493,520,1.72)
 }
@@ -80,7 +84,7 @@ function windowWay(){
  +rect('#352238',0,0,1000,72)+counter(504)
 }
 function passage(){
- return rect('#110f20',0,0,1000,600)+many(6,i=>at(500,290,pair(p(i%2?'#584052':'#30283e','M-609 -371L-377 -235V224L-600 396Z')+rect('#b17859',-439,-305,21,603)+at(-400,20,anim('lights',votive(0,0,1.3))))+p(i%2?'#643044':'#452439','M-235 222H235L399 375H-399Z'),Math.pow(.68,i)))
+ return rect('url(#midnight)',0,0,1000,600)+many(6,i=>at(500,290,pair(p(i%2?'#584052':'#30283e','M-609 -371L-377 -235V224L-600 396Z')+rect('#b17859',-439,-305,21,603)+at(-400,20,anim('lights',votive(0,0,1.3))))+p(i%2?'#643044':'#452439','M-235 222H235L399 375H-399Z'),Math.pow(.68,i)))+atelier.rose(500,244,.32)+anim('windowGlow',p('url(#coldRay)','M455 250L525 232L333 600H92Z'))
 }
 function corridor(){
  return passage()+anim('wraith',spirit(357,255,1.7,true)+spirit(737,169,.98))+actor('uther',126,429,1.34)+actor('corvina',843,457,1.21,true,-11)
@@ -91,7 +95,7 @@ function hawk(x,y,k){
 }
 function swoop(){return passage()+anim('swoop',hawk(241,147,.68)+hawk(727,380,1.06)+hawk(368,333,1.32))}
 function panel(){
- return rect('#482b37',0,0,300,600)+many(3,i=>rect('#985342',9+i*96,0,87,600)+rect('#673645',16+i*96,0,74,600))
+ return rect('url(#wallPaper)',0,0,300,600)+many(3,i=>rect('#985342',9+i*96,0,87,600)+atelier.cuts('#583340','M'+(16+i*96)+' 0h74v600h-74Z')+at(53+i*96,283,line('#a26651',2,'M0 -108L27 -73V65L0 105L-27 65V-73Z')+p('#b97e50','M0 -59L8 0L0 59L-8 0Z')))
  +many(2,i=>rect('#3d2430',0,106+i*315,300,41)+rect(iron,0,109+i*315,300,26)+many(5,j=>oval(brass,j*63+24,122+i*315,5)))
 }
 function wall(){return rect('#1a1725',0,0,1000,600)+many(5,i=>at(i*300-115,0,panel()))}

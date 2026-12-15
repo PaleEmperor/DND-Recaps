@@ -249,3 +249,53 @@ article p{font-family:Alegreya,Georgia,serif;text-wrap:pretty}
 @media(orientation:portrait) and (max-height:600px){
  #book:not(.cover) .stage{max-width:33dvh}
 }
+/* Gilded edges and quiet light on a stable reading spread */
+#book{background:radial-gradient(ellipse at 60% 18%,#fcf2d8,#dbc49b);color:#322424}
+#book:is(.cover,.finish,.dark){background:radial-gradient(ellipse at 32% 25%,#263437,#0d151c 88%);color:#f6e8ca}
+#book .stage{transform:none;rotate:none;animation:openLeaf .72s both;outline:1px solid #b78a4c;border:3px solid #291f1d;box-shadow:0 0 0 5px #221f1c,0 0 0 6px #bd955e,0 16px 32px #150f1652}
+#book .stage:after{opacity:.13;mix-blend-mode:soft-light}
+body:after{opacity:.17}
+#book h1{letter-spacing:-.02em}
+#book:not(.cover) article p{line-height:1.32}
+#book article{animation:openLeaf .58s both}
+#book:is(.dark,.finish,.cover) small{color:#ddb77b}
+#book #next,#book .start{background:#e2c28a;box-shadow:none;border-color:#785136;outline-color:#ab8346}
+#book select{font-family:Alegreya,serif;font-size:.95em;background-color:#172229;color:#f7e3bb;border-color:#ac8b5a}
+#book .cover #screen,#book #screen,#book #sound{border:0}
+#book .portrait{filter:drop-shadow(3px 4px 5px #070d18aa)}
+.embers{animation:fireflies 7s linear infinite}
+@keyframes fireflies{0%,100%{opacity:0}45%{opacity:.78}to{transform:translate(28px,-124px)}}
+@keyframes openLeaf{from{opacity:0}to{opacity:1}}
+#turn b{inset:0;background:#10171d;border:none;animation:dissolve .56s ease both}
+@keyframes dissolve{0%,100%{opacity:0}45%{opacity:1}}
+@media(orientation:landscape){
+ #book:not(.cover) main{grid-template-columns:1.21fr 1fr}
+ #book article{min-width:0}
+}
+.wingBeat{animation:beatRaven 1.65s ease-in-out infinite alternate}
+@keyframes beatRaven{to{transform:rotate(28deg)}}
+@media(prefers-reduced-motion:reduce){.embers{opacity:.42}}
+.windowGlow{animation:litWindow 6s ease infinite alternate}
+@keyframes litWindow{from{opacity:.42}to{opacity:.9;transform:translateX(12px)}}
+.rags{animation:veilWind 2s ease-in-out infinite alternate}
+@keyframes veilWind{to{transform:rotate(12deg) translate(3px,-6px)}}
+.advance,.repelled,.parry{transform-origin:0 250px;animation:advance 4.7s ease-in-out both}
+@keyframes advance{0%{transform:translateX(-44px)}21%{transform:translateX(66px) rotate(8deg)}34%{transform:translateX(16px)}48%{transform:translateX(58px) rotate(8deg)}80%,100%{transform:translateX(10px) rotate(2deg)}}
+.repelled{animation-name:repelled}
+@keyframes repelled{0%{transform:translateX(-45px)}21%{transform:translateX(60px) rotate(7deg)}35%{transform:translateX(-13px) rotate(-6deg)}48%{transform:translateX(44px) rotate(7deg)}75%,100%{transform:translate(-18px,18px) rotate(-6deg)}}
+.parry{transform-origin:0 60px;animation-name:parry}
+@keyframes parry{0%{transform:rotate(32deg)}16%{transform:rotate(-52deg)}21%{transform:rotate(-6deg)}35%{transform:rotate(-40deg)}48%{transform:rotate(5deg)}80%,100%{transform:rotate(54deg)}}
+.contact{animation:contact .85s both}
+@keyframes contact{0%{opacity:0;transform:scale(.1)}18%{opacity:1}to{transform:scale(1.12) rotate(22deg);opacity:0}}
+.arcFlight{animation:arcFlight 2.4s .5s both}
+@keyframes arcFlight{0%{opacity:0;transform:translateX(-111px)}55%{opacity:.9}100%{transform:translateX(75px);opacity:0}}
+@media(prefers-reduced-motion:reduce){.contact{opacity:.62;transform:scale(.6)}}
+
+.concede{animation-name:giveUp}
+@keyframes giveUp{0%{transform:rotate(32deg)}16%{transform:rotate(-46deg)}21%{transform:rotate(-8deg)}34%{transform:rotate(-40deg)}48%{transform:rotate(5deg)}80%,100%{transform:rotate(-62deg)}}
+@media(orientation:portrait){
+ #book:not(.cover) main{padding-block:1.55vh}
+}
+
+.smokeTrail{animation:driftingSmoke 4s ease infinite}
+@keyframes driftingSmoke{0%{opacity:0;transform:scaleY(.28)}34%{opacity:.68}100%{transform:translate(18px,-49px) rotate(8deg);opacity:0}}

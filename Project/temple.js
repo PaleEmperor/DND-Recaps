@@ -14,9 +14,9 @@ function crest(){
  return both(wing)+mask(1.13)
 }
 function windowArt(){
- return p('#baa375',arch)+at(0,0,p('#3a5a79',arch),.967)
+ return p('#baa375',arch)+at(0,0,p('url(#tideGlass)',arch),.967)
  +many(7,i=>at(-124+i*41,50,rect(i%2?'#6599ae':'#538099',-16,-145+Math.abs(3-i)*26,32,390,16)))
- +oval(night,0,-66,113)+oval('#6c7492',0,-66,103)+oval('#f8df99',0,-66,88)
+ +many(7,i=>at(-125+i*41,106,many(5,j=>line('#f8df9977',1.8,'M-18 '+(j*45)+'l18 -25l18 25l-18 25Z'))))+at(0,-62,atelier.rose(0,0,1.21))+oval(night,0,-66,113)+oval('#6c7492',0,-66,103)+oval('#f8df99',0,-66,88)
  +both(line('#2b233d',9,'M-63 300V105L-158 8M-130 300V157L0 20'))+at(0,-62,crest(),.64)
 }
 function pillar(x,k){
@@ -28,7 +28,8 @@ function nave(){
  +rect('#292238',0,430,1000,191)+many(7,i=>line('#544053',3,'M500 400L'+(i*234-205)+' 618'))
  +many(4,i=>pillar([22,269,731,978][i],i%3?.77:1.04))
  +many(3,i=>rect(i%2?'#453448':'#352c43',281-i*34,427+i*32,438+i*68,31))
- +p('#77273f','M434 428H556L763 605H214Z')
+ +p('#77273f','M434 428H556L763 605H214Z')+line('#cb9c60',3,'M445 430L244 600M547 430L732 600')
+ +anim('windowGlow',p('url(#coldRay)','M352 75L673 31L366 600H-75ZM701 0L727 0L492 600H391Z'))
 }
 function votive(x,y,k){
  return at(x,y,rect('#4e3135',-21,-4,42,12,4)+rect('#f4c97d',-13,-58,26,56,3)+rect('#ffefba',-12,-56,7,46)+at(0,-59,anim('flame',oval('#ffbb3520',0,-13,62)+p(gold,'M0 0Q-21 -10 3 -43Q19 -6 0 0Z')+oval(pearl,0,-10,5,11))),k)
@@ -82,14 +83,47 @@ function supper(){
  +counter(461)+many(3,i=>at(176+i*315,543,oval(brass,0,0,108,14)+p('#b86737','M-89 -38H89L59 0H-59Z')+oval(flax,0,-39,89,16)+oval('#ab4931',0,-38,75,12)))
  +votive(321,488,1.43)+votive(693,482,1.11)
 }
+function court(){
+ const arcade=at(0,0,atelier.cuts('#2e293b','M-85 135V-40L0 -107L85 -40V135H58V-5Q58 -32 0 -66Q-58 -32 -58 -5V135Z')
+  +line('#c29865',3,'M-63 63V-9Q-63 -41 0 -72Q63 -41 63 -9V63')
+  +rect('#141c2c',-88,78,176,19)+rect('#5d4a53',-88,74,176,6))
+ return rect('url(#moonlit)',0,0,1000,600)+starfield()+oval('url(#haze)',500,106,223)+oval('#ffe8b7',500,103,71)+oval('url(#etch)',500,103,70)
+  +many(13,i=>atelier.tower(i*87,305,.4+(i*3%7)*.069,'#202137'))
+  +many(7,i=>at(i*166,202,arcade))
+  +many(2,i=>at(88+i*824,0,p('#161727','M-56 0H56V186L0 238L-56 186Z')+line(brass,2,'M-47 0V179L0 225L47 179V0')+at(0,114,crest(),.28)))
+  +rect('#474256',0,300,1000,300)+many(15,i=>line('#292737',3,'M500 240L'+(i*371-2010)+' 620'))
+  +many(7,i=>rect('#211b334d',0,302+i*i*8,1000,5))+oval('#28253b',500,456,406,102)+oval('#a27857',500,456,385,95)+oval('#504657',500,456,379,91)
+  +at(500,456,g(roseFloor(),'scale(1 .24)'))+many(2,i=>at(155+690*i,289,rect(ink,-7,-109,14,132)+oval('#f28a3340',0,-113,61)+anim('flame',p('#ffd181','M-14 -94L-23 -122L-8 -115L6 -153L17 -102Z'))))
+}
+function roseFloor(){
+ return many(16,i=>at(0,0,atelier.cuts('#9a7864','M0 -373L30 -200L0 -14L-25 -192Z'),1,22.5*i))
+}
 function trial(){
- const elite=many(3,i=>at(598+146*i,435-(i%2)*52,anim('yieldGuard g'+i,shade(p('#271e37','M-72 105L-50 13L0 -16L64 25L83 105Z')+p('#596078','M-56 -12L-48 -69L0 -101L54 -64L42 -7L0 17Z')+p(ink,'M-49 -55L35 -43L-14 -30L-30 -6Z')+line(brass,7,'M-52 -72L0 -94L49 -66')+at(-13,50,mask(.36))))))
- return nave()+anim('stride',actor('uther',78,334,1.22)+actor('varkesh',341,304,1.41))+elite
- +at(474,308,anim('flashCut',many(10,i=>at(0,0,p(flax,'M0 -36L-16 -169L15 -139Z'),1,i*36))))
+ const elite=()=>atelier.cuts('#222434','M-66 207L-97 37L-44 -14H42L97 46L57 210Z')
+  +p('#83919b','M-59 -34L-50 -86L0 -118L54 -78L42 -7L0 17Z')+p('#353042','M0 -118L54 -78L42 -7L0 17Z')
+  +p(ink,'M-52 -55L35 -43L-14 -30L-30 -6Z')+line(brass,6,'M-52 -72L0 -94L49 -66M-8 -82L-15 -11')
+  +at(-5,91,crest(),.39)+line(brass,4,'M-76 39L-44 172H30L78 37')
+ const fighter=(id,x,y,k,delay)=>{
+  const foe=id==='guard'||id==='valette'
+  const move=(name,body)=>tag('g','class="'+name+'" style="animation-delay:'+delay+'s"',body)
+  const boots=many(2,i=>at(i?36:-33,175,p('#14192a','M-25 0H20L31 87L53 99V115H-15L-25 78Z')+line('#b88859',6,'M-19 63H23'),1,i?-19:22))
+  const arm=line(foe?'#4c465e':'#43394b',33,'M2 62L69 96L135 49')+line(brass,6,'M89 57L109 86')+oval('#b07a54',139,44,19,17)
+  return oval('#14162799',x,y+282*k,k*132,k*22)+at(x,y,move(foe?'repelled':'advance',boots+(id==='guard'?elite():actor(id,0,0,1,false,10))+at(4,23,move(foe?'parry concede':'parry',arm))),k,0).replace('class=""','class=""')
+ }
+ const opponent=(id,x,y,k,d)=>g(fighter(id,1000-x,y,k,d),'translate(1000 0) scale(-1 1)')
+ const clash=(x,y,d,c)=>at(x,y,tag('g','class="contact" style="animation-delay:'+d+'s"',oval('url(#aether)',0,0,103)+many(14,i=>at(0,0,p(c,'M-4 -9L0 -'+(49+i*17%64)+'L5 -14Z'),1,i*360/14))))
+ return court()+at(500,215,actor('osric',0,0,.39,true))
+  +fighter('uther',312,212,.55,.06)+opponent('guard',673,212,.55,.06)
+  +fighter('omuru',89,217,.52,.56)+opponent('guard',908,217,.52,.56)
+  +fighter('varkesh',238,322,.78,.22)+opponent('guard',762,322,.78,.22)
+  +fighter('corvina',364,399,.63,.94)+opponent('valette',636,399,.63,.94)
+  +clash(495,240,1.02,flax)+clash(494,369,1.25,'#ffc056')+clash(500,447,1.94,'#e1faff')
+  +anim('arcFlight',p('#63c8cbc2','M148 242Q500 7 845 242Q504 25 148 242Z'))
+  +many(2,i=>at(i*1000,600,g(p('#161829','M0 0V-184L28 -121L79 -126L40 -94L165 -17L245 0Z'),i?'scale(-1 1)':'')))
 }
 function opposite(){
  const then=rect('#a55347',0,0,1000,600)+actor('corvina',349,296,1.42)+actor('valette',678,290,1.42,true)+counter(464)+pie(340,496,.93)+pie(647,496,.93)
- const now=nave()+rect('#20193670',0,0,1000,600)+actor('corvina',228,324,1.74,false,0,true)+actor('valette',788,321,1.74,true,6,true)
+ const now=court()+rect('#20193670',0,0,1000,600)+actor('corvina',228,324,1.74,false,0,true)+actor('valette',788,321,1.74,true,6,true)
  return now+anim('echo',then)+anim('divide',p(pearl,'M521 -20L479 252L526 301L469 643L499 305L454 268Z'))
 }
 function after(){
