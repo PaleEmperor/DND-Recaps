@@ -92,11 +92,17 @@ function descent(){
  +many(2,i=>at(i*1000,0,g(actor(i?'omuru':'corvina',96,457,1.52),i?'scale(-1 1)':'')))+motes(gold,46)
 }
 function vintage(){
- const rack=rect(wood,-145,-210,290,421)+many(12,i=>at(i%3*89-89,Math.floor(i/3)*91-143,oval('#bd7145',0,0,42)+oval(dark,0,0,38)+oval('#311927',4,7,26)))
+ const bottle=i=>oval(i%3?'#273734':'#4d2031',0,0,33)+oval('#120f1c',0,0,20)
+  +oval('#53807a',-3,-4,16)+oval('#251523',-3,-4,13)+oval(i%4?'#a83736':'#d89b55',-4,-5,10)
+  +line('#ffdfa582',4,'M-27 4Q-28 -18 -11 -24')+line('#ffc375',2,'M-9 -8L0 -3')
+ const rack=rect(wood,-145,-210,290,421)+many(12,i=>at(i%3*89-89,Math.floor(i/3)*91-143,oval('#bd7145',0,0,42)+oval(dark,0,0,38)+bottle(i)))
  return vault()+at(176,287,rack)+at(824,287,rack)+ratchet(489,306,1.41,true)+counter(522)+votive(623,528,1.48)
+ +at(355,455,rect('#162727',-28,-100,56,145,21)+rect('#193333',-11,-164,22,85,6)+rect('#af3837',-15,-168,30,30,4)+rect('#e4b46e',-27,-59,54,67,5)+jewel(0,-26,.91)+line('#a4d5ba77',4,'M-18 -74V-84L-6 -99V-126'),1,9)
+ +anim('heatPulse',oval('url(#haze)',470,581,638,180))
 }
 function mirage(){
- return vault()+at(500,278,anim('illusion',rect('#180f21',-170,-232,340,468,144)+oval('url(#haze)',0,149,159)+many(7,i=>at(0,i*63-182,line('#ff92528c',3,'M-151 0Q-32 -36 2 0T154 5')))))
+ const crate=rect(wood,0,0,184,147,4)+many(5,i=>rect('#452332',i*35+17,6,5,131))+line('#b47045',14,'M8 9H175V138H8V9L175 138')
+ return vault()+at(6,351,crate)+at(29,223,crate,.83)+at(744,321,crate,1.19)+at(500,278,anim('illusion',rect('#180f21',-170,-232,340,468,144)+oval('url(#haze)',0,149,159)+many(7,i=>at(0,i*63-182,line('#ff92528c',3,'M-151 0Q-32 -36 2 0T154 5')))))
  +actor('varkesh',227,299,1.64)+actor('corvina',893,376,1.24,true)+line('#554755',73,'M185 443L340 401L457 303')+line(brass,9,'M373 320L427 377')+anim('illusion',oval('url(#aether)',466,300,75))
 }
 function bird(x,y,k,flight=false,cry=false){
@@ -232,15 +238,22 @@ function twoFronts(){
  const battle=vault()+skeleton(206,187,.79,true)+skeleton(419,192,.74,true)+actor('uther',59,346,.92)+ratchet(182,388,.91)+actor('omuru',332,420,.82,true)+actor('corvina',466,392,.9,true)
  return battle+p('#170f20','M613 0H1000V600H490Z')+line(brass,7,'M613 0L490 600')+oval('url(#haze)',809,272,295)+at(715,297,anim('standSmoke',steam(0,0,6)))+actor('varkesh',771,314,1.65,true,12)+at(655,469,rect(brass,-52,-6,104,13)+rect(wood,-7,-75,14,68)+jewel(0,-83,.55)+p('#d8e6e5','M-12 9H12L10 139H-10Z'),1,12)+motes(flame,57)
 }
-function trophy(){
- const load=at(410,240,anim('haul',at(0,0,dragon(0,0,1,false,false,'body'),1.06,17)))
+function burden(carrying){
+ const load=at(410,240,anim(carrying?'':'haul',at(0,0,dragon(0,0,1,false,false,'body'),1.06,17)))
  const belt=line('#321b27',36,'M397 392L584 363')+line('#965134',23,'M397 392L584 363')+jewel(524,372,1.05)
  const cord=line('#ffc36d',6,'M540 366L600 445L524 370L563 437')
  const prize=at(583,437,anim('swayPrize',at(0,0,dragon(0,0,1,false,false,'head'),.89,26)))
- return vault()+at(245,3,door(),1)+oval('url(#aether)',491,312,415,355)+load+actor('varkesh',478,168,1.71,false,11)+belt+cord+prize+motes(gold,18)
+ return load+actor('varkesh',478,168,1.71,false,11)+belt+cord+prize
+}
+function trophy(){
+ return vault()+at(245,3,door(),1)+oval('url(#aether)',491,312,415,355)+burden(false)+motes(gold,18)
+}
+function wayOut(){
+ const party=actor('uther',852,295,.99)+actor('corvina',628,317,.94)+actor('omuru',462,404,.93)+ratchet(760,481,.85)+at(-187,177,burden(true),.81)
+ return passage()+anim('homeward',party)+motes(brass,23)
 }
 function cellarCover(){return vault()+door()+oval('url(#haze)',500,252,385)+cacheGold()+dragon(667,298,1.05)+bird(183,352,1.68,true)+motes(gold,38)}
-return {standoff:()=>duel(),inferno:()=>duel(true),downstroke:()=>duel(true,true),lastEmbers,stillField,runeAnchor,morra,runeRisk,runeShot,recede,trophy,cellarCover,mantle,frost,lock,bath,easel,chaperone,keys,banquet,broth,descent,vintage,mirage,snoring,sight,bones,hoard,current,talons,alarm,embersFight,pursuitVault,twoFronts}
+return {standoff:()=>duel(),inferno:()=>duel(true),downstroke:()=>duel(true,true),lastEmbers,stillField,runeAnchor,morra,runeRisk,runeShot,recede,trophy,wayOut,cellarCover,mantle,frost,lock,bath,easel,chaperone,keys,banquet,broth,descent,vintage,mirage,snoring,sight,bones,hoard,current,talons,alarm,embersFight,pursuitVault,twoFronts}
 })()
 Object.assign(sets,cellar)
 // One clock for both hands, the edge and the two articulated vambraces.

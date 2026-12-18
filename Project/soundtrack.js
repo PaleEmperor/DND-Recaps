@@ -22,7 +22,7 @@ const moods=[
  [[.23,0,.25,.12],'alarm embersFight pursuitVault'],
  [[.18,0,.08,.14],'standoff'],
  [[.25,0,.33,.15],'inferno downstroke twoFronts'],
- [[.17,0,.01,.09],'lastEmbers trophy'],
+ [[.17,0,.01,.09],'lastEmbers trophy wayOut'],
  [[.11,0,0,.13],'morra'],
  [[.17,0,0,.22],'stillField runeAnchor runeRisk runeShot recede']
 ]
