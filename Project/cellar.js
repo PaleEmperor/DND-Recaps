@@ -16,14 +16,20 @@ function imp(x,y,k,flip){
  +p(ice,'M-74 -106L-11 -64L37 -103L33 -65L81 -83L54 -13L2 20L-62 -26Z')+p('#32628b','M-39 -47L30 -58L50 -21L13 3L-32 -19Z')
  +p(pearl,'M-23 -37L7 -27L-8 -21ZM41 -41L22 -29L32 -24Z')+line('#64a7c3',19,'M-7 31L65 67L138 46')+oval(ice,139,44,17))),flip?'scale(-1 1)':''),k)
 }
+function mantleCloth(){return shade(cuts('#902a41','M-179 -18Q-63 35 0 7Q94 45 179 -18L118 282L49 225L-19 301L-71 234L-135 264Z')+p('#491f38','M-131 36L-78 222L-13 68L32 228L107 264L91 79L18 60Z')+line(brass,6,'M-166 17Q0 128 166 17')+jewel(0,53,1.44))}
 function mantle(){
  return wall()+floor()+rect('#0f315677',0,0,1000,600)+oval('url(#aether)',500,294,379)
- +anim('tug',imp(184,200,1.04)+imp(816,200,1.04,true)+at(500,252,shade(cuts('#902a41','M-179 -18Q-63 35 0 7Q94 45 179 -18L118 282L49 225L-19 301L-71 234L-135 264Z')+p('#491f38','M-131 36L-78 222L-13 68L32 228L107 264L91 79L18 60Z')+line(brass,6,'M-166 17Q0 128 166 17')+jewel(0,53,1.44))))
+ +anim('tug',imp(184,200,1.04)+imp(816,200,1.04,true)+at(500,252,mantleCloth()))
  +motes(ice,42)
 }
 function frost(){
- return passage()+actor('uther',140,351,1.38)+actor('varkesh',845,319,1.57,true)
- +at(495,290,anim('iceBurst',imp(0,0,.92)))+many(40,i=>at(500,276,at(0,0,timed('shards',.55+i%5*.03,p(i%2?ice:'#5690ba','M-4 0L-11 -31L5 -65L12 -28Z')),.43+i%7*.16,i*137)))
+ const grip=line('#545227',51,'M241 391L335 416L425 304')+line('#949149',35,'M242 384L332 405L422 300')
+  +line(brass,9,'M374 319L406 346')+oval('#878642',426,296,29,25)+many(3,i=>at(412+i*13,287,oval('#c9b367',0,0,6,14),1,19))
+ const struggle=actor('omuru',217,337,1.39,false,-13)+at(565,309,mantleCloth(),.8,-3)+grip
+  +imp(809,250,.8,true)+imp(747,379,.75,true)
+ return passage()+actor('uther',103,180,.88)+actor('varkesh',928,153,1.02,true)
+ +at(477,145,anim('iceBurst',imp(0,0,.72)))+many(40,i=>at(477,145,at(0,0,timed('shards',.55+i%5*.03,p(i%2?ice:'#5690ba','M-4 0L-11 -31L5 -65L12 -28Z')),.43+i%7*.16,i*137)))
+ +anim('tugBack',struggle)
  +many(24,i=>at(278+53*i%462,505+i*57%70,p(i%3?ice:'#5485a6','M-18 2L5 -14L27 3Z'),.6+i%3*.32))
 }
 function lock(){

@@ -428,3 +428,9 @@ body:after{opacity:.17}
 @keyframes listen{from{transform:scale(.92) translateY(14px)}to{transform:scale(1.04)}}
 .homeward{animation:homeward 6s ease-out both}
 @keyframes homeward{from{transform:translate(-68px,8px)}to{transform:translate(24px,0)}}
+.tugBack{transform-origin:560px 340px;animation:tugBack 3.4s ease-in-out both}
+@keyframes tugBack{
+ 16%,48%{transform:translate(54px,-19px) rotate(-5deg)}
+ 30%,68%{transform:translate(-45px,11px) rotate(4deg)}
+ 82%{transform:translate(26px,-8px) rotate(-2deg)}
+}
