@@ -424,3 +424,5 @@ body:after{opacity:.17}
 @keyframes haul{from{transform:translate(-80px,361px) rotate(-23deg)}78%{transform:translateY(-21px) rotate(6deg)}}
 .swayPrize{animation:swayPrize 2.6s ease-out both}
 @keyframes swayPrize{from{transform:rotate(-26deg)}45%{transform:rotate(11deg)}76%{transform:rotate(-6deg)}}
+.quietTalk{transform-origin:49% 62%;animation:listen 7s ease-out both}
+@keyframes listen{from{transform:scale(.92) translateY(14px)}to{transform:scale(1.04)}}

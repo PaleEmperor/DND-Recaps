@@ -207,6 +207,18 @@ function runeAnchor(){
  return vault()+rect('#0a163680',0,0,1000,600)+many(7,i=>at(71+i*145,142+i*77%98,carving(i),.84+i*.078,i*13%21-10))
  +oval('url(#aether)',710,514,381,107)+many(5,i=>line('#a7efeb55',2,'M713 510Q'+(i*155+120)+' 450 '+(i*145+355)+' '+(i*77%98+198)))+actor('uther',196,376,1.85,false,-9)
 }
+function morra(){
+ const scute=(x,y,k,r,color)=>at(x,y,p(color,'M-49 -27L-5 -54L47 -30L50 22L5 53L-47 32Z')
+  +p('#ffd78844','M-49 -27L-5 -54L47 -30L-3 -39L-40 -20L-47 32Z')
+  +line('#30262877',3,'M-32 19L-34 -17L-4 -34L34 -17L33 13L4 34Z'),k,r)
+ const shell=oval('#261928',0,0,137,171)+many(24,i=>at(119*Math.sin(i*Math.PI/12),-150*Math.cos(i*Math.PI/12),
+  p(i%2?'#ab713e':'#d99d57','M-15 -15L13 -13L18 15L-17 19Z'),1,i*15))
+  +oval('#38292a',0,0,116,143)+many(6,i=>at(0,0,scute(0,-91,.92,3,['#785337','#8b623d','#624531'][i%3]),1,i*60))
+  +scute(0,0,1.04,-3,'#997146')+line('#dfbb7a',3,'M-106 -72L-82 -53L-87 -41L-65 -28M57 89L71 73')
+ const beyond=at(225,14,door(),.55)+at(504,246,field(),.29)+rect('#1914287a',0,0,1000,600)
+ return vault()+beyond+anim('quietTalk',actor('omuru',223,278,1.6,false,6)+actor('corvina',767,243,1.72,true,-9)
+  +oval('url(#haze)',469,437,280,213)+at(466,427,shade(shell),.95,-13))+motes(brass,12)
+}
 function runeRisk(){return vault()+at(896,238,carving(0),2)+actor('uther',651,289,1.57,true,-4)+actor('varkesh',189,237,1.84,false,8)+ratchet(406,421,1.38)+at(722,556,field(),.54)}
 function runeShot(){
  return vault()+oval('url(#aether)',738,289,281)+at(738,289,carving(0),2.95)+anim('boltLine',line('#ffeba5',6,'M-148 414L696 292'))+at(696,292,anim('boltHit',splinters()))+at(696,292,anim('hitMark',p(dark,'M-14 -14L-5 -9L21 -19L8 4L14 18L-18 7Z')))
@@ -228,7 +240,7 @@ function trophy(){
  return vault()+at(245,3,door(),1)+oval('url(#aether)',491,312,415,355)+load+actor('varkesh',478,168,1.71,false,11)+belt+cord+prize+motes(gold,18)
 }
 function cellarCover(){return vault()+door()+oval('url(#haze)',500,252,385)+cacheGold()+dragon(667,298,1.05)+bird(183,352,1.68,true)+motes(gold,38)}
-return {standoff:()=>duel(),inferno:()=>duel(true),downstroke:()=>duel(true,true),lastEmbers,stillField,runeAnchor,runeRisk,runeShot,recede,trophy,cellarCover,mantle,frost,lock,bath,easel,chaperone,keys,banquet,broth,descent,vintage,mirage,snoring,sight,bones,hoard,current,talons,alarm,embersFight,pursuitVault,twoFronts}
+return {standoff:()=>duel(),inferno:()=>duel(true),downstroke:()=>duel(true,true),lastEmbers,stillField,runeAnchor,morra,runeRisk,runeShot,recede,trophy,cellarCover,mantle,frost,lock,bath,easel,chaperone,keys,banquet,broth,descent,vintage,mirage,snoring,sight,bones,hoard,current,talons,alarm,embersFight,pursuitVault,twoFronts}
 })()
 Object.assign(sets,cellar)
 // One clock for both hands, the edge and the two articulated vambraces.
