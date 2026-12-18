@@ -40,7 +40,7 @@ function choices(){
 function show(){
  clearTimeout(cue)
  const words=controls[lang],[title,subtitle,pages]=book.chapters[lang][chapter]
- const [art,heading,body]=index?pages[index-1]:[pages[0][0]==='road'?'pursuit':pages[0][0]==='drinks'?'icon':pages[0][0]==='fair'?'fairCover':'codex',title,['fair','drinks','road'].includes(pages[0][0])?['Nicodranas · Das Handwerksfest','Nicodranas · Im Tempel der Rabenkönigin','Nicodranas · Lorenzos Anwesen'][chapter]:subtitle||words[9]+' '+(chapter+1)]
+ const [art,heading,body]=index?pages[index-1]:[pages[0][0]==='mantle'?'cellarCover':pages[0][0]==='road'?'pursuit':pages[0][0]==='drinks'?'icon':pages[0][0]==='fair'?'fairCover':'codex',title,['fair','drinks','road','mantle'].includes(pages[0][0])?['Nicodranas · Das Handwerksfest','Nicodranas · Im Tempel der Rabenkönigin','Nicodranas · Lorenzos Anwesen','Nicodranas · Unter Lorenzos Anwesen'][chapter]:subtitle||words[9]+' '+(chapter+1)]
  const [kind,param]=art.split(':')
  matchScore(kind)
  root.lang=lang
@@ -49,7 +49,7 @@ function show(){
  fullButton.textContent=document.fullscreenElement?ui().exit:ui().full
  $('#place').textContent='Nicodranas  ·  '+words[10]
  $('#back').textContent='← '+words[1]
- const dark=['raid','hoist','rescue','visitor','mansion','drinks','lodging','vespers','threshold','memory','touch','commission','supper','trial','opposite','after','rest','prayer','corridor','swoop','chamber','search','plan','pressWall','breakWall','gap','coffer','departure'].includes(kind)
+ const dark=(pages[0][0]==='mantle'&&index>=10)||['raid','hoist','rescue','visitor','mansion','drinks','lodging','vespers','threshold','memory','touch','commission','supper','trial','opposite','after','rest','prayer','corridor','swoop','chamber','search','plan','pressWall','breakWall','gap','coffer','departure'].includes(kind)
  $('#book').className=!index?'cover':index===pages.length?'finish':dark?'dark':''
  $('#book').dataset.scene=kind
  $('main').innerHTML='<div class="stage"><svg viewBox="0 0 1000 600" role="img">'+illuminated(kind,param)+'</svg></div><article><small></small><h1></h1><p></p></article>'
@@ -62,7 +62,7 @@ function show(){
  $('.count').textContent=index+' / '+pages.length
  $('#next').textContent=index===pages.length&&chapter===book.chapters[lang].length-1?'↶ '+words[3]:words[2]+' →'
  $('footer').inert=!index
- const cues={breakWall:['hinge',0],plan:['chime',2250],windowWay:['bop',1200],threshold:['bell',510],trial:['bop',970],daybreak:['chime',1500],arms:['bop',2210],excuse:['bop',590],cards:['chime',1700],advice:['bop',410],victory:['chime',580],raid:['bell',100],rescue:['chime',510]}
+ const cues={keys:['piano',380],alarm:['caw',300],inferno:['breath',950],frost:['chime',650],lock:['bop',890],breakWall:['hinge',0],plan:['chime',2250],windowWay:['bop',1200],threshold:['bell',510],trial:['bop',970],daybreak:['chime',1500],arms:['bop',2210],excuse:['bop',590],cards:['chime',1700],advice:['bop',410],victory:['chime',580],raid:['bell',100],rescue:['chime',510]}
  if(cues[kind])cue=setTimeout(()=>play(cues[kind][0]),less?0:cues[kind][1])
  if(index&&['bell','roll','contract','varkesh'].includes(kind))cue=setTimeout(()=>play(kind==='bell'?'bell':kind==='roll'?'bop':'chime'),less?0:kind==='roll'?860:450)
  fit();document.fonts.ready.then(fit);scrollTo(0,0)

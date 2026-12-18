@@ -159,6 +159,6 @@ function departure(){
   +p('url(#coldRay)','M812 0H990L768 600H478Z')+at(966,0,mechanism(),.95)
   +anim('returnParty',group)+counter(551)+many(9,i=>at(48+i*117,572-i%3*13,p(i%2?wood:iron,'M-40 7L-10 -12L36 5Z'),.8,i*17))
 }
-return {coffer,departure,ratchet,pursuit,road,tavern,lodgingManor:lodging,infiltration,job,gate,windowWay,corridor,swoop,chamber,search,plan,pressWall:()=>brace(false),breakWall:()=>brace(true),gap}
+return {wall,passage,coffer,departure,ratchet,pursuit,road,tavern,lodgingManor:lodging,infiltration,job,gate,windowWay,corridor,swoop,chamber,search,plan,pressWall:()=>brace(false),breakWall:()=>brace(true),gap}
 })()
 Object.assign(sets,manor)

@@ -35,7 +35,7 @@ Die deutsche Fassung liegt in Sessions/001.de.md. Die Papierfiguren und Hafensze
 
 ## Kapitel 2 · Unter Raben
 
-Die Fortsetzung liegt in Sessions/002.de.md. Die Figuren aus nicodranas.js spielen in der Tempelkulisse aus temple.js. Kapitel 3 steht in Sessions/003.de.md. Die Szenen liegen in manor.js, das Türgeräusch erzeugt manor.py. Das nächste Kapitel bekommt die Nummer 004.
+Die Fortsetzung liegt in Sessions/002.de.md. Die Figuren aus nicodranas.js spielen in der Tempelkulisse aus temple.js. Kapitel 3 steht in Sessions/003.de.md. Die Szenen liegen in manor.js, das Türgeräusch erzeugt manor.py. Kapitel 4 liegt in Sessions/004.de.md. Die Papierkulissen stehen in cellar.js, die Geräusche erzeugt effects.py. Das nächste Kapitel bekommt die Nummer 005.
 
 ## Musik und Darstellung
 

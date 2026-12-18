@@ -15,7 +15,13 @@ const moods=[
  [[.23,0,.035,.10],'search plan pressWall'],
  [[.12,0,.01,.055],'breakWall'],
  [[.25,0,0,.20],'gap coffer'],
- [[.22,.04,0,.11],'departure']
+ [[.22,.04,0,.11],'departure mantle frost lock bath easel chaperone'],
+ [[.19,.01,0,.06],'keys banquet broth'],
+ [[.22,0,.04,.12],'descent vintage mirage snoring'],
+ [[.18,0,.02,.20],'sight bones hoard current talons'],
+ [[.23,0,.25,.12],'alarm embersFight pursuitVault'],
+ [[.18,0,.08,.14],'standoff'],
+ [[.25,0,.33,.15],'inferno twoFronts']
 ]
 const mix=new Map(moods.flatMap(([weights,names])=>names.split(' ').map(key=>[key,weights])))
 const cache=new Map(),effects=new Set()
@@ -66,7 +72,7 @@ async function play(name){
  if(page!==index||part!==chapter||!enabled||document.hidden)return
  const source=ctx.createBufferSource(),node=ctx.createGain()
  source.buffer=audio
- node.gain.value=({turn:.065,hinge:.42,chime:.12,bop:.15,bell:.22})[name]
+ node.gain.value=({piano:.35,caw:.31,breath:.44,turn:.065,hinge:.42,chime:.12,bop:.15,bell:.22})[name]
  source.connect(node).connect(ctx.destination)
  const effect={source,gain:node.gain}
  effects.add(effect)
