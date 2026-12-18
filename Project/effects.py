@@ -32,3 +32,12 @@ for call in [True,False]:
    v=(slow*6+mid*.9+x*.09+.18*sin(460*t-32*t*t))*min(1,t*3.1)*(1-t/3.4)**1.5
   a.append(v)
  save('caw' if call else 'breath',a)
+# The existing breath begins 950 ms after the page opens.
+for j in range(len(a)):
+ t=j/rate-1.97
+ a[j]*=max(0,min(1,1-t*6))
+ if -.18<t<0:
+  a[j]+=.43*rng.uniform(-1,1)*(1+t/.18)**2
+ if t>=0:
+  a[j]+=(.54*sin(2*math.pi*1234*t)+.33*sin(2*math.pi*1788*t))*math.exp(-t*5)+1.2*sin(571*t)*math.exp(-t*19)
+save('breath',a)

@@ -358,7 +358,7 @@ body:after{opacity:.17}
 @keyframes chase{to{transform:translateX(240px)}}
 .torrent{animation:torrent 3s both}
 @keyframes torrent{0%{transform:scale(.03);opacity:0}13%{opacity:1;transform:scale(1)}38%{transform:scale(1.2,1.8)}62%{transform:scale(1.1,.8)}to{opacity:0;transform:translateX(-489px) scale(.58)}}
-.whiteHeat{animation:heatFlash 2.4s 1.47s both}
+.whiteHeat{animation:heatFlash 1.04s 1.35s both}
 @keyframes heatFlash{0%,100%{opacity:0}37%{opacity:.94}}
 .standSmoke{animation:smokeAfter 5.3s both}
 @keyframes smokeAfter{0%,53%{opacity:0}70%{opacity:1}100%{opacity:0}}
@@ -368,4 +368,18 @@ body:after{opacity:.17}
 .lowerJaw{transform-origin:34px 22px;animation:openJaw 4.2s ease both}
 @keyframes openJaw{0%,12%,100%{transform:rotate(0)}24%,73%{transform:rotate(18deg)}}
 .forgeGlow{animation:forgeGlow 4.3s both;mix-blend-mode:screen}
-@keyframes forgeGlow{0%,20%,100%{opacity:0}32%,47%,59%{opacity:.94}41%,52%{opacity:.52}}
+@keyframes forgeGlow{0%,20%,100%{opacity:0}32%,47%,59%{opacity:.57}41%,52%{opacity:.52}}
+/* One swing. Contact at 2.92 seconds, while the breath is still visible. */
+.bladeArm{transform-origin:218px 414px;animation:bladeArm 4s both}
+.bladeSwing{animation:bladeSwing 4s both}
+@keyframes bladeArm{0%,32%{transform:rotate(53deg)}54%,68%{transform:rotate(-32deg)}73%{transform:rotate(0)}80%,100%{transform:rotate(32deg)}}
+@keyframes bladeSwing{0%,32%{transform:rotate(-20deg)}54%,68%{transform:rotate(12deg)}73%{transform:rotate(0)}80%,100%{transform:rotate(8deg)}}
+.cutTrail{animation:cutTrail .36s 2.77s both}
+@keyframes cutTrail{0%,100%{opacity:0}42%{opacity:.93}}
+.wyrmFall{animation:wyrmFall .59s 2.92s linear both}
+@keyframes wyrmFall{to{transform:translate(171px,385px) rotate(112deg)}}
+.wyrmBody{animation:wyrmBody .87s 3.19s ease-in both}
+@keyframes wyrmBody{to{transform:translate(65px,296px)}}
+.spentFlame{animation:spent .41s 2.92s both}
+@keyframes spent{to{opacity:0;transform:translateX(-262px)}}
+@media(prefers-reduced-motion:reduce){.cutTrail{display:none}.bladeArm{transform:rotate(-8deg)}.bladeSwing{transform:rotate(10deg)}}

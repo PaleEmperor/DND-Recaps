@@ -124,7 +124,7 @@ function dragon(x,y,k,awake=false,breathing=false){
  +anim(breathing?'lowerJaw':'',p('#672133','M34 22L147 14L160 27L106 47L48 36Z'))+many(4,i=>p(bone,'M'+(66+22*i)+' '+(20-i)+'l8 13l6 -14Z'))
  +line(dark,8,'M-3 -38L32 -16L62 -31')+(awake?anim('wakeEye',p('#ffdf49','M9 -31L31 -9L57 -24L34 -17Z')+oval('#ffbd39',34,-21,14,9)+oval(dark,35,-21,3,10)):'')
  const back=oval(scale,-104,42,158,92)+many(8,i=>at(-225+i*28,34+i%3*20,p('#732131','M-15 -12L5 -1L25 -10L4 8Z')))
- return at(x,y,shade(back+anim(awake?'drakeWing':'drakeRest',wing)+anim('drakeRest',at(21,awake?-30:45,head,1,awake?-12:8))
+ return at(x,y,shade(back+anim(awake?'drakeWing':'drakeRest',wing)+anim(breathing?'wyrmFall':'drakeRest',at(21,awake?-30:45,head,1,awake?-12:8))
  +line('#802234',39,'M-208 47Q-344 134 -105 134Q-24 134 50 96')+line(ember,13,'M-208 36Q-331 128 -100 127Q-13 126 36 94')+p(brass,'M23 104L34 73L93 79L61 111Z')),k)
 }
 function hoard(){return vault()+cacheGold()+dragon(562,277,1.36)+motes(gold,24)}
@@ -148,18 +148,27 @@ function embersFight(){
 function pursuitVault(){
  return vault()+door()+anim('flee',dragon(516,301,.96,true))+anim('inChase',actor('varkesh',149,401,1.55,false,18))+motes(flame,48)
 }
+function greatsword(){
+ const steel=p('#effbfb','M55 -16H353L424 0L353 17H55Z')+p('#7394ae','M55 0H424L353 17H55Z')+line('#b9cddd',3,'M84 -6H327')
+ const guard=p(brass,'M36 -12L61 -69L79 -76L63 -15L78 0L63 15L79 76L61 69L36 12Z')+jewel(56,0,.7)
+ const grip=line('#452332',19,'M-63 0H50')+many(7,i=>line(brass,2,'M'+(i*15-60)+' -8l7 16'))+jewel(-70,0,.69)
+ const fist=rect('#aa4132',-23,-24,51,48,9)+many(4,i=>rect('#e77346',i*11-18,-26,9,24,4))
+ const arm=line('#342c39',62,'M218 414L352 419L472 315')+line('#6e6170',47,'M350 411L451 325')+many(3,i=>line(brass,5,'M'+(381+i*20)+' '+(351-i*16)+'l34 42'))
+ return anim('bladeArm',arm+at(471,311,anim('bladeSwing',steel+grip+guard+fist)))
+}
 function duel(firestorm=false){
  const mantle=at(233,372,anim('redCape',cuts('#912032','M0 -46L-258 -119L-208 -61L-318 -29L-261 40L-309 142L-11 110Z')+p('#d0412f','M0 -46L-260 -112L-208 -61L-138 5Z')))
  const hero=actor('varkesh',256,281,1.66,false,9)
  const foe=at(806,342,g(dragon(0,0,.92,true,firestorm),'scale(-1 1)'))
  const plume=many(8,i=>at(0,0,timed('torrent',.94+i*.075,p(['#eb3824','#ff7624','#ffb332','#ffe488'][i%4],'M0 0Q-121 -51 -238 -43L-335 -95L-308 -51L-426 -120L-411 -54L-685 -97L-573 -21L-727 28L-502 123L-416 91L-450 146L-211 58Q-114 54 0 0Z')),.99-i*.066,i*3-11))
  return vault()+at(308,-35,door(),.94)+oval('url(#haze)',491,386,533,327)
-  +mantle+hero+foe+oval('#ffab4555',663,310,25,11)
-  +(firestorm?at(666,310,plume)+anim('forgeGlow',oval('url(#haze)',255,286,434,540))+anim('whiteHeat',rect('#fff9cd',0,0,1000,600))+anim('standSmoke',steam(146,416,9))+motes('#ffbb55',98):anim('kindle',oval('url(#haze)',664,310,116)))
+  +mantle+hero+(firestorm?anim('wyrmBody',foe):foe)
+  +(firestorm?greatsword()+anim('cutTrail',p('#fff4bb','M524 -8Q931 65 902 603L871 539Q904 136 524 -8Z')):'')
+  +(firestorm?anim('spentFlame',at(666,310,plume))+anim('forgeGlow',oval('url(#haze)',255,286,434,540))+anim('whiteHeat',rect('#fff9cd',0,0,1000,600))+anim('standSmoke',steam(146,416,9))+motes('#ffbb55',98):anim('kindle',oval('url(#haze)',664,310,116)))
 }
 function twoFronts(){
  const battle=vault()+skeleton(206,187,.79,true)+skeleton(419,192,.74,true)+actor('uther',59,346,.92)+ratchet(182,388,.91)+actor('omuru',332,420,.82,true)+actor('corvina',466,392,.9,true)
- return battle+p('#170f20','M613 0H1000V600H490Z')+line(brass,7,'M613 0L490 600')+oval('url(#haze)',809,272,295)+at(840,181,g(dragon(0,0,.57,true),'scale(-1 1)'))+actor('varkesh',710,421,1.21,false,15)+motes(flame,57)
+ return battle+p('#170f20','M613 0H1000V600H490Z')+line(brass,7,'M613 0L490 600')+oval('url(#haze)',809,272,295)+at(715,297,anim('standSmoke',steam(0,0,6)))+actor('varkesh',771,314,1.65,true,12)+at(655,469,rect(brass,-52,-6,104,13)+rect(wood,-7,-75,14,68)+jewel(0,-83,.55)+p('#d8e6e5','M-12 9H12L10 139H-10Z'),1,12)+motes(flame,57)
 }
 function cellarCover(){return vault()+door()+oval('url(#haze)',500,252,385)+cacheGold()+dragon(667,298,1.05)+bird(183,352,1.68,true)+motes(gold,38)}
 return {standoff:()=>duel(),inferno:()=>duel(true),cellarCover,mantle,frost,lock,bath,easel,chaperone,keys,banquet,broth,descent,vintage,mirage,snoring,sight,bones,hoard,current,talons,alarm,embersFight,pursuitVault,twoFronts}
