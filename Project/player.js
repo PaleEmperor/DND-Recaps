@@ -62,8 +62,9 @@ function show(){
  $('.count').textContent=index+' / '+pages.length
  $('#next').textContent=index===pages.length&&chapter===book.chapters[lang].length-1?'↶ '+words[3]:words[2]+' →'
  $('footer').inert=!index
- const cues={keys:['piano',380],alarm:['caw',300],inferno:['breath',950],frost:['chime',650],lock:['bop',890],breakWall:['hinge',0],plan:['chime',2250],windowWay:['bop',1200],threshold:['bell',510],trial:['bop',970],daybreak:['chime',1500],arms:['bop',2210],excuse:['bop',590],cards:['chime',1700],advice:['bop',410],victory:['chime',580],raid:['bell',100],rescue:['chime',510]}
- if(cues[kind])cue=setTimeout(()=>play(cues[kind][0]),less?0:cues[kind][1])
+ const cues={runeShot:['ricochet',1750],downstroke:['strike',0],keys:['piano',380],alarm:['caw',300],inferno:['breath',950],frost:['chime',650],lock:['bop',890],breakWall:['hinge',0],plan:['chime',2250],windowWay:['bop',1200],threshold:['bell',510],trial:['bop',970],daybreak:['chime',1500],arms:['bop',2210],excuse:['bop',590],cards:['chime',1700],advice:['bop',410],victory:['chime',580],raid:['bell',100],rescue:['chime',510]}
+ if(kind==='inferno'||kind==='downstroke')swordMotion(kind==='downstroke',less)
+ if(cues[kind]&&!(kind==='downstroke'&&less))cue=setTimeout(()=>play(cues[kind][0]),less?0:cues[kind][1])
  if(index&&['bell','roll','contract','varkesh'].includes(kind))cue=setTimeout(()=>play(kind==='bell'?'bell':kind==='roll'?'bop':'chime'),less?0:kind==='roll'?860:450)
  fit();document.fonts.ready.then(fit);scrollTo(0,0)
 }

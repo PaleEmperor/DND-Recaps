@@ -32,12 +32,32 @@ for call in [True,False]:
    v=(slow*6+mid*.9+x*.09+.18*sin(460*t-32*t*t))*min(1,t*3.1)*(1-t/3.4)**1.5
   a.append(v)
  save('caw' if call else 'breath',a)
-# The existing breath begins 950 ms after the page opens.
-for j in range(len(a)):
- t=j/rate-1.97
- a[j]*=max(0,min(1,1-t*6))
- if -.18<t<0:
-  a[j]+=.43*rng.uniform(-1,1)*(1+t/.18)**2
- if t>=0:
-  a[j]+=(.54*sin(2*math.pi*1234*t)+.33*sin(2*math.pi*1788*t))*math.exp(-t*5)+1.2*sin(571*t)*math.exp(-t*19)
-save('breath',a)
+# Wind-up, a held breath, blade, impact and the vault's long metallic echo.
+a=[]
+for j in range(rate*6):
+ t=j/rate-3.32
+ x=rng.uniform(-1,1)
+ mid=.86*mid+.14*x
+ slow=.98*slow+.02*x
+ v=(slow*3+.07*sin(277*t))*max(0,min(1,-1.3-t))*min(1,j/2200)
+ if -.47<t<0:
+  v+=(mid*1.6+.11*sin(1800*t+1400*t*t))*(1+t/.47)**2
+ for delay,gain in [(0,1),(.12,.21),(.28,.11),(.47,.055)]:
+  u=t-delay
+  if u>=0:
+   v+=gain*((1.4*sin(319*u+12*(1-math.exp(-45*u)))+.6*sin(601*u))*math.exp(-u*5.2)
+     +(mid*3+.56*x)*math.exp(-u*19)+sum(.11*sin(math.tau*f*u) for f in (874,879,1326,1844))*math.exp(-u*2.7))
+ a.append(v)
+save('strike',a)
+# A sharp ricochet with a fading stone-room reflection.
+a=[]
+for j in range(rate*2):
+ t=j/rate
+ x=rng.uniform(-1,1)
+ v=0
+ for delay,gain in [(0,1),(.12,.32),(.24,.17),(.41,.1)]:
+  u=t-delay
+  if u>=0:
+   v+=gain*((x+sin(945*u))*math.exp(-57*u)+.13*(sin(8153*u)+sin(9941*u))*math.exp(-4*u))
+ a.append(v)
+save('ricochet',a)

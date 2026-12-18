@@ -21,7 +21,9 @@ const moods=[
  [[.18,0,.02,.20],'sight bones hoard current talons'],
  [[.23,0,.25,.12],'alarm embersFight pursuitVault'],
  [[.18,0,.08,.14],'standoff'],
- [[.25,0,.33,.15],'inferno twoFronts']
+ [[.25,0,.33,.15],'inferno downstroke twoFronts'],
+ [[.17,0,.01,.09],'lastEmbers trophy'],
+ [[.17,0,0,.22],'stillField runeAnchor runeRisk runeShot recede']
 ]
 const mix=new Map(moods.flatMap(([weights,names])=>names.split(' ').map(key=>[key,weights])))
 const cache=new Map(),effects=new Set()
@@ -63,7 +65,13 @@ async function matchScore(kind){
  const t=ctx.currentTime
  gains.forEach((g,i)=>{
   // Exponential automation remains continuous even when pages turn mid-fade.
-  g.setTargetAtTime(target[i],t,kind==='breakWall'?.48:kind==='raid'?.82:1.55)
+  const current=g.value
+  g.cancelScheduledValues(t)
+  g.setValueAtTime(current,t)
+  if(kind==='downstroke'){
+   g.setTargetAtTime(.004,t,.58)
+   g.setTargetAtTime(target[i],t+3.32,.43)
+  }else g.setTargetAtTime(target[i],t,kind==='breakWall'?.48:kind==='raid'?.82:1.55)
  })
 }
 async function play(name){
@@ -72,7 +80,7 @@ async function play(name){
  if(page!==index||part!==chapter||!enabled||document.hidden)return
  const source=ctx.createBufferSource(),node=ctx.createGain()
  source.buffer=audio
- node.gain.value=({piano:.35,caw:.31,breath:.44,turn:.065,hinge:.42,chime:.12,bop:.15,bell:.22})[name]
+ node.gain.value=({piano:.35,caw:.31,ricochet:.36,strike:.68,breath:.44,turn:.065,hinge:.42,chime:.12,bop:.15,bell:.22})[name]
  source.connect(node).connect(ctx.destination)
  const effect={source,gain:node.gain}
  effects.add(effect)

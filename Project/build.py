@@ -49,14 +49,14 @@ def build():
                     candidates=[p for p in (src/'Portraits').iterdir() if p.stem.casefold()==name.casefold() and p.suffix.lower() in ('.png','.jpg','.jpeg','.webp') and not p.is_symlink()]
                     if len(candidates)!=1: raise ValueError(f'Expected one approved portrait of {name} in Project/Portraits')
                     portraits[name]=data(candidates[0])
-                elif not re.fullmatch(r'mantle|frost|lock|bath|easel|chaperone|keys|banquet|broth|descent|vintage|mirage|snoring|sight|bones|hoard|current|talons|alarm|embersFight|pursuitVault|standoff|inferno|twoFronts|vespers|quay|road|tavern|lodgingManor|infiltration|job|gate|windowWay|corridor|swoop|chamber|search|plan|pressWall|breakWall|gap|coffer|departure|drinks|lodging|threshold|memory|touch|commission|supper|trial|opposite|after|rest|prayer|daybreak|fair|cloth|ask|puzzle|arms|excuse|cards|contest|advice|victory|raid|hoist|rescue|visitor|mansion|castle|contract|belfry|dungeon|bell|codex|varkesh|roll:(?:[1-9]|1\d|20)',art):
+                elif not re.fullmatch(r'mantle|frost|lock|bath|easel|chaperone|keys|banquet|broth|descent|vintage|mirage|snoring|sight|bones|hoard|current|talons|alarm|embersFight|pursuitVault|standoff|inferno|downstroke|lastEmbers|stillField|runeAnchor|runeRisk|runeShot|recede|trophy|twoFronts|vespers|quay|road|tavern|lodgingManor|infiltration|job|gate|windowWay|corridor|swoop|chamber|search|plan|pressWall|breakWall|gap|coffer|departure|drinks|lodging|threshold|memory|touch|commission|supper|trial|opposite|after|rest|prayer|daybreak|fair|cloth|ask|puzzle|arms|excuse|cards|contest|advice|victory|raid|hoist|rescue|visitor|mansion|castle|contract|belfry|dungeon|bell|codex|varkesh|roll:(?:[1-9]|1\d|20)',art):
                     raise ValueError('Unknown scene '+art)
     payload=json.dumps(dict(chapters=chapters,portraits=portraits),ensure_ascii=False).replace('<','\\u003c')
     scripts='\n'.join((src/f).read_text() for f in ['art.js','nicodranas.js','temple.js','manor.js','journey.js','atelier.js','cellar.js','soundtrack.js','player.js'])
     scripts=scripts.replace('MOBILE_CODE',(src/'mobile.js').read_text())
     html=(src/'template.html').read_text().replace('MOBILE_CSS',(src/'style.css').read_text()).replace('PAPER_CODE',scripts)
     music={p.stem:p for p in (src/'Suite').glob('*.mp3')}
-    music.update(piano=src/'piano.wav',caw=src/'caw.wav',breath=src/'breath.wav',turn=src/'paper.wav',chime=src/'spark.wav',bop=src/'bop.wav',bell=src/'bell.mp3',hinge=src/'hinge.mp3')
+    music.update(ricochet=src/'ricochet.wav',strike=src/'strike.wav',piano=src/'piano.wav',caw=src/'caw.wav',breath=src/'breath.wav',turn=src/'paper.wav',chime=src/'spark.wav',bop=src/'bop.wav',bell=src/'bell.mp3',hinge=src/'hinge.mp3')
     html=html.replace('AUDIO_DATA',json.dumps({key:data(path).split(',')[1] for key,path in music.items()}))
     for font in (src/'Fonts').glob('*.woff2'):
         html=html.replace(font.name,data(font))

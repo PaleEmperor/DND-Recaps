@@ -128,7 +128,7 @@ function cacheGold(){
  +many(83,i=>at(151+i*113%740,462+i*43%84,oval(i%3?'#c3782c':'#f3c551',0,0,11+i%6*4,7)+line('#ffdd77',3,'M-8 -3H9'),1,(i%7-3)*6))
  +many(13,i=>at(196+i*157%611,455+i*37%91,timed('goldBlink',-i*.27,gleam()),.4+i%3*.24))
 }
-function dragon(x,y,k,awake=false,breathing=false){
+function dragon(x,y,k,awake=false,breathing=false,part=null){
  const scale='#9b2930',ember='#da4830'
  const wing=cuts('#77182c','M-54 21L-168 -147L-275 -190L-196 -125L-288 -128L-206 -72L-280 -36L-130 -10L-100 52Z')+line('#f88b43',5,'M-61 24L-166 -144L-252 -178M-171 -140L-202 -79L-247 -49')
  const head=p('#cf4b2e','M-69 -52L-88 -122L-32 -79L58 -65L84 -26L147 -9L159 27L86 42L6 42L-61 10Z')
@@ -137,8 +137,11 @@ function dragon(x,y,k,awake=false,breathing=false){
  +anim(breathing?'lowerJaw':'',p('#672133','M34 22L147 14L160 27L106 47L48 36Z'))+many(4,i=>p(bone,'M'+(66+22*i)+' '+(20-i)+'l8 13l6 -14Z'))
  +line(dark,8,'M-3 -38L32 -16L62 -31')+(awake?anim('wakeEye',p('#ffdf49','M9 -31L31 -9L57 -24L34 -17Z')+oval('#ffbd39',34,-21,14,9)+oval(dark,35,-21,3,10)):'')
  const back=oval(scale,-104,42,158,92)+many(8,i=>at(-225+i*28,34+i%3*20,p('#732131','M-15 -12L5 -1L25 -10L4 8Z')))
+ const tail=line('#802234',39,'M-208 47Q-344 134 -105 134Q-24 134 50 96')+line(ember,13,'M-208 36Q-331 128 -100 127Q-13 126 36 94')+p(brass,'M23 104L34 73L93 79L61 111Z')
+ if(part==='head')return head
+ if(part==='body')return back+wing+tail
  return at(x,y,shade(back+anim(awake?'drakeWing':'drakeRest',wing)+anim(breathing?'wyrmFall':'drakeRest',at(21,awake?-30:45,head,1,awake?-12:8))
- +line('#802234',39,'M-208 47Q-344 134 -105 134Q-24 134 50 96')+line(ember,13,'M-208 36Q-331 128 -100 127Q-13 126 36 94')+p(brass,'M23 104L34 73L93 79L61 111Z')),k)
+ +tail),k)
 }
 function hoard(){return vault()+cacheGold()+dragon(562,277,1.36)+motes(gold,24)}
 function current(){
@@ -166,24 +169,93 @@ function greatsword(){
  const guard=p(brass,'M36 -12L61 -69L79 -76L63 -15L78 0L63 15L79 76L61 69L36 12Z')+jewel(56,0,.7)
  const grip=line('#452332',19,'M-63 0H50')+many(7,i=>line(brass,2,'M'+(i*15-60)+' -8l7 16'))+jewel(-70,0,.69)
  const fist=rect('#aa4132',-23,-24,51,48,9)+many(4,i=>rect('#e77346',i*11-18,-26,9,24,4))
- const arm=line('#342c39',62,'M218 414L352 419L472 315')+line('#6e6170',47,'M350 411L451 325')+many(3,i=>line(brass,5,'M'+(381+i*20)+' '+(351-i*16)+'l34 42'))
- return anim('bladeArm',arm+at(471,311,anim('bladeSwing',steel+grip+guard+fist)))
+ const gauntlet=at(-32,0,fist)+at(21,0,fist)
+ const etching=many(6,i=>at(101+i*32,0,line('#45627a',2,'M-8 -3L0 5L8 -3M0 5V-6')))
+ return anim('ironGrip',grip+steel+etching+guard+gauntlet+anim('edgeLight',at(73,-15,gleam(),1.7)))
 }
-function duel(firestorm=false){
+function sleeve(side){
+ return anim(side,many(2,i=>anim('link',p('#21192a','M0 -34L100 -27V27L0 34Z')+p(i?'#615563':'#47394a','M0 -29L100 -21V20L0 28Z')+p('#918082','M0 -29L100 -21L98 -14L0 -12Z')+many(3,j=>rect(j===2?brass:'#362639',16+27*j,-26,5,52))))+anim('elbow',oval('#342638',0,0,35)+jewel(0,0,1.3)))
+}
+function splinters(){
+ return many(34,i=>at(0,0,timed('chip',i%5*.017,p(i%3?'#fff5b4':flame,'M0 -4L74 0L0 4Z')),.42+i%7*.19,i*137))
+}
+function duel(firestorm=false,finish=false){
  const mantle=at(233,372,anim('redCape',cuts('#912032','M0 -46L-258 -119L-208 -61L-318 -29L-261 40L-309 142L-11 110Z')+p('#d0412f','M0 -46L-260 -112L-208 -61L-138 5Z')))
  const hero=actor('varkesh',256,281,1.66,false,9)
  const foe=at(806,342,g(dragon(0,0,.92,true,firestorm),'scale(-1 1)'))
  const plume=many(8,i=>at(0,0,timed('torrent',.94+i*.075,p(['#eb3824','#ff7624','#ffb332','#ffe488'][i%4],'M0 0Q-121 -51 -238 -43L-335 -95L-308 -51L-426 -120L-411 -54L-685 -97L-573 -21L-727 28L-502 123L-416 91L-450 146L-211 58Q-114 54 0 0Z')),.99-i*.066,i*3-11))
- return vault()+at(308,-35,door(),.94)+oval('url(#haze)',491,386,533,327)
-  +mantle+hero+(firestorm?anim('wyrmBody',foe):foe)
-  +(firestorm?greatsword()+anim('cutTrail',p('#fff4bb','M524 -8Q931 65 902 603L871 539Q904 136 524 -8Z')):'')
-  +(firestorm?anim('spentFlame',at(666,310,plume))+anim('forgeGlow',oval('url(#haze)',255,286,434,540))+anim('whiteHeat',rect('#fff9cd',0,0,1000,600))+anim('standSmoke',steam(146,416,9))+motes('#ffbb55',98):anim('kindle',oval('url(#haze)',664,310,116)))
+ const breath=anim('spentFlame',at(666,310,plume))+anim('forgeGlow',oval('url(#haze)',255,286,434,540))
+ const action=mantle+anim('wyrmBody',foe)+breath+sleeve('distantArm')+hero+sleeve('nearArm')+greatsword()
+ const hit=anim('cutTrail',p('#fffcc8','M379 -202Q966 -155 939 429L917 369Q910 -64 379 -202Z')+line('#ffa341',4,'M539 -129Q967 -5 952 479'))+at(813,324,anim('shockStar',at(0,0,gleam(),7,9))+anim('burst',splinters()))
+ const set=vault()+at(308,-35,door(),.94)+oval('url(#haze)',491,386,533,327)
+ if(!firestorm)return set+mantle+hero+foe+anim('kindle',oval('url(#haze)',664,310,116))
+ return anim(finish?'impactCam':'riseCam',set+action+(finish?hit:anim('whiteHeat',rect('#fff9cd',0,0,1000,600)))+motes('#ffbb55',75))
+}
+function lastEmbers(){
+ const remains=many(17,i=>at(70+i*59,535+i*27%62,line('#a28776',9,'M-22 0H22')+oval(bone,-22,0,6,9)+oval(bone,22,0,6,9),.77,i*69))
+ return vault()+at(235,0,door(),.88)+actor('varkesh',478,257,1.32,true,-13)+actor('uther',204,348,1.02,false,17)+actor('corvina',783,347,1,true,-14)+actor('omuru',75,446,.86,false,13)+ratchet(888,458,.89,true,-12)+remains+anim('dying',fire(565,540,.74))+steam(536,526,2)
+}
+function field(){
+ return oval('url(#aether)',0,0,306,96)+many(10,i=>at(i*48-221,9+i*19%34,timed('arcaneRise',-i*.38,line(ice,4,'M0 0Q-41 -64 8 -92T-5 -188'))))
+}
+function stillField(){return vault()+at(315,38,door(),.91)+at(624,473,field())+actor('uther',176,322,1.67,false,13)+motes(ice,28)}
+function carving(i){
+ const d=['M-17 69L-12 -65L36 -13L-44 27M-41 -35L23 43','M-33 -42L10 63L31 -65M-26 20L40 -23','M-40 51L34 -64L20 50L-42 -38M4 23L-6 68'][i%3]
+ return at(2,4,line('#ba7462',11,d))+line(dark,13,d)+anim('incision',line(ice,3,d))+line('#160e24',2,'M-17 19L-33 11L-42 -14M13 -11L27 21L52 39')
+}
+function runeAnchor(){
+ return vault()+rect('#0a163680',0,0,1000,600)+many(7,i=>at(71+i*145,142+i*77%98,carving(i),.84+i*.078,i*13%21-10))
+ +oval('url(#aether)',710,514,381,107)+many(5,i=>line('#a7efeb55',2,'M713 510Q'+(i*155+120)+' 450 '+(i*145+355)+' '+(i*77%98+198)))+actor('uther',196,376,1.85,false,-9)
+}
+function runeRisk(){return vault()+at(896,238,carving(0),2)+actor('uther',651,289,1.57,true,-4)+actor('varkesh',189,237,1.84,false,8)+ratchet(406,421,1.38)+at(722,556,field(),.54)}
+function runeShot(){
+ return vault()+oval('url(#aether)',738,289,281)+at(738,289,carving(0),2.95)+anim('boltLine',line('#ffeba5',6,'M-148 414L696 292'))+at(696,292,anim('boltHit',splinters()))+at(696,292,anim('hitMark',p(dark,'M-14 -14L-5 -9L21 -19L8 4L14 18L-18 7Z')))
+}
+function recede(){
+ return vault()+rect('#061634aa',0,0,1000,600)+at(513,207,line('#986466',6,'M-321 -207V287M333 -207V287')+carving(0)+at(-201,-4,carving(1))+at(206,4,carving(2)))
+ +at(516,492,anim('withdraw',oval('url(#haze)',0,-140,915,751)+field()+many(21,i=>at(0,0,anim('inward',line(i%2?ice:gold,3,'M90 0H400')),.55+i%5*.18,i*17))))
+ +actor('uther',102,370,1.23)+ratchet(880,432,1.14,true)
 }
 function twoFronts(){
  const battle=vault()+skeleton(206,187,.79,true)+skeleton(419,192,.74,true)+actor('uther',59,346,.92)+ratchet(182,388,.91)+actor('omuru',332,420,.82,true)+actor('corvina',466,392,.9,true)
  return battle+p('#170f20','M613 0H1000V600H490Z')+line(brass,7,'M613 0L490 600')+oval('url(#haze)',809,272,295)+at(715,297,anim('standSmoke',steam(0,0,6)))+actor('varkesh',771,314,1.65,true,12)+at(655,469,rect(brass,-52,-6,104,13)+rect(wood,-7,-75,14,68)+jewel(0,-83,.55)+p('#d8e6e5','M-12 9H12L10 139H-10Z'),1,12)+motes(flame,57)
 }
+function trophy(){
+ const load=at(410,240,anim('haul',at(0,0,dragon(0,0,1,false,false,'body'),1.06,17)))
+ const belt=line('#321b27',36,'M397 392L584 363')+line('#965134',23,'M397 392L584 363')+jewel(524,372,1.05)
+ const cord=line('#ffc36d',6,'M540 366L600 445L524 370L563 437')
+ const prize=at(583,437,anim('swayPrize',at(0,0,dragon(0,0,1,false,false,'head'),.89,26)))
+ return vault()+at(245,3,door(),1)+oval('url(#aether)',491,312,415,355)+load+actor('varkesh',478,168,1.71,false,11)+belt+cord+prize+motes(gold,18)
+}
 function cellarCover(){return vault()+door()+oval('url(#haze)',500,252,385)+cacheGold()+dragon(667,298,1.05)+bird(183,352,1.68,true)+motes(gold,38)}
-return {standoff:()=>duel(),inferno:()=>duel(true),cellarCover,mantle,frost,lock,bath,easel,chaperone,keys,banquet,broth,descent,vintage,mirage,snoring,sight,bones,hoard,current,talons,alarm,embersFight,pursuitVault,twoFronts}
+return {standoff:()=>duel(),inferno:()=>duel(true),downstroke:()=>duel(true,true),lastEmbers,stillField,runeAnchor,runeRisk,runeShot,recede,trophy,cellarCover,mantle,frost,lock,bath,easel,chaperone,keys,banquet,broth,descent,vintage,mirage,snoring,sight,bones,hoard,current,talons,alarm,embersFight,pursuitVault,twoFronts}
 })()
 Object.assign(sets,cellar)
+// One clock for both hands, the edge and the two articulated vambraces.
+function swordMotion(strike,reduced){
+ const poses=strike?[[0,391,101,-177],[2200,384,93,-179],[2760,384,93,-179],[3000,408,129,-121],[3180,481,183,-51],[3320,507,292,6],[3440,507,292,6],[3680,480,454,57],[4200,469,482,62],[5400,461,488,63]]
+ :[[0,423,452,11],[1350,442,413,-3],[2040,484,306,-38],[2730,432,185,-106],[3400,391,101,-177]]
+ const parts=['.ironGrip',...['.nearArm','.distantArm'].flatMap(s=>[s+' .link',s+' .link:nth-child(2)',s+' .elbow'])]
+ const frames=parts.map(()=>[]),duration=poses.at(-1)[0]
+ for(let j=1;j<poses.length;j++){
+  const prev=poses[j-1],next=poses[j],steps=Math.ceil((next[0]-prev[0])/24)
+  for(let n=j===1?0:1;n<=steps;n++){
+   const [time,x,y,a]=prev.map((v,k)=>v+(next[k]-v)*n/steps)
+   const record=(i,transform)=>frames[i].push({offset:time/duration,transform})
+   record(0,'translate('+x+'px,'+y+'px) rotate('+a+'deg)')
+   for(const far of [0,1]){
+    const sign=far?1:-1,base=1+3*far,r=a*Math.PI/180
+    const sx=far?329:174,sy=far?362:366,hx=x+sign*27*Math.cos(r),hy=y+sign*27*Math.sin(r)
+    const dx=hx-sx,dy=hy-sy,d=Math.hypot(dx,dy),bend=sign*Math.sqrt(Math.max(100,166**2-d*d/4))/d
+    const ex=sx+dx/2-dy*bend-(far?0:Math.min(120,Math.max(0,227-hy))),ey=sy+dy/2+dx*bend+(!far?Math.min(190,Math.max(0,(hy-160)*1.28)):0)
+    const link=(x,y,u,v)=>'translate('+x+'px,'+y+'px) rotate('+Math.atan2(v-y,u-x)+'rad) scaleX('+Math.hypot(v-y,u-x)/100+')'
+    record(base,link(sx,sy,ex,ey));record(base+1,link(ex,ey,hx,hy));record(base+2,'translate('+ex+'px,'+ey+'px)')
+   }
+  }
+ }
+ parts.forEach((s,i)=>{
+  const el=document.querySelector('.stage '+s)
+  if(reduced)el.style.transform=(strike?frames[i].find(f=>f.offset>=3320/duration):frames[i].at(-1)).transform
+  else el.animate(frames[i],{duration,fill:'both'})
+ })
+}
